@@ -1,5 +1,5 @@
 ---
-title: GitHub Copilot と Claude Code のプロンプト・スキル・エージェント機能の比較（2026年5月版）
+title: GitHub Copilot と Claude Code のプロンプト・スキル・エージェント機能の比較（2026年12月版）
 tags:
   - AI
   - VSCode
@@ -14,7 +14,7 @@ slide: false
 ignorePublish: false
 ---
 
-# GitHub Copilot と Claude Code のプロンプト・スキル・エージェント機能の比較（2026年5月版）
+# GitHub Copilot と Claude Code のプロンプト・スキル・エージェント機能の比較（2026年12月版）
 
 GitHub Copilot と Claude Code はどちらもエディタ統合型のAIコーディングアシスタントですが、カスタマイズの仕組みが異なり、いつも混乱してしまうので、Claude Sonnet 4.6 に整理してもらいました。  
 備忘録として 2026.5時点での「カスタム指示・プロンプト・スキル・エージェント」の仕様を書いておきます。
@@ -22,7 +22,23 @@ GitHub Copilot と Claude Code はどちらもエディタ統合型のAIコー�
 Claude Code の `commands/` って、いつの間にか `skills/` に統合されて非推奨になっていたんですね。
 
 > **情報の鮮度について**
-> 本記事は 2026年5月時点の情報に基づいています。両ツールともアップデートが頻繁なため、最新の公式ドキュメントも必ず参照してください。
+> 本記事は 2026年5月時点の情報で書き、2026年12月に公式ドキュメントと照らして更新しました。両ツールともアップデートが頻繁なため、最新の公式ドキュメントも必ず参照してください。
+
+### 2026年12月の更新で変わった点
+
+5月から大きく変わった点を、先にまとめます。
+
+- **VS Code に「ハーネス」ができました。** エージェントを動かす実行環境を、**Local・Copilot・Claude・Codex** から選びます。読み込むファイルや使える機能は、ハーネスごとに違います（「The harness determines which instruction files it reads.」[Custom instructions - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）。
+  - **Local**：以前からのエージェントモード。**2027年2月に廃止予定**です（「The Local harness is deprecated and will be removed in February 2027.」[Custom agents - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/custom-agents)）。
+  - **Copilot**：VS Code・GitHub Copilot アプリ・Copilot CLI が共有するハーネス。
+  - **Claude**：VS Code に組み込まれた Claude Agent SDK で動くハーネス（「The Anthropic Claude Agent SDK is integrated into VS Code.」[Agent harnesses - VS Code Docs](https://code.visualstudio.com/docs/agents/run/agent-harnesses)）。`CLAUDE.md` と `.claude/skills/` を読みます。
+- **プロンプトファイル（`.prompt.md`）は Local ハーネスだけ**になりました。公式ドキュメントは、スキルへの移行を勧めています。
+- **Copilot でも `context: fork` が使えるようになりました**（実験的な機能）。
+- **カスタムエージェントを、サブエージェントとして呼べる**ようになりました。`user-invocable` と `disable-model-invocation` で、人が選べるか・AI が呼べるかを決めます。
+- **Copilot にもフック**ができました（VS Code ではプレビュー）。
+- Claude Code でも、`claude --agent <name>` で会話全体を1つのエージェントとして動かせます（[Create custom subagents - Claude Code Docs](https://code.claude.com/docs/en/sub-agents)）。5月版の「ペルソナ切り替えの専用機能なし」を直しました。
+
+スキルとエージェントをつないで動かす方法（指揮役のエージェント、工程のつなぎ方、フックでの確認）は、「Claude Code のスキルとサブエージェントをどうつなぐか」<!-- TODO: 記事の公開後に URL のリンクにする -->にまとめています。
 
 ---
 
@@ -37,11 +53,11 @@ Claude Code の `commands/` って、いつの間にか `skills/` に統合さ�
 | カテゴリ | Claude Code | VS Code GitHub Copilot Chat |
 |---|---|---|
 | **適用ルール** | `CLAUDE.md`<br>セッションに常時注入。グローバル＋プロジェクトの2層でマージされるルール | `.github/copilot-instructions.md`（リポジトリ単位で注入）<br>`.github/instructions/*.instructions.md`（`applyTo` に記述している条件に一致するファイルで読み込まれる。） |
-| **/コマンド** | `.claude/skills/*/SKILL.md` **（推奨）**<br>`.claude/commands/*.md`（legacy）<br>単純〜複雑なワークフロー両対応 | `.github/prompts/*.prompt.md`<br>`.github/skills/*/SKILL.md` / `.agents/skills/*/SKILL.md`<br>VS Code Copilot Chat の `/` スラッシュコマンド |
+| **/コマンド** | `.claude/skills/*/SKILL.md` **（推奨）**<br>`.claude/commands/*.md`（legacy）<br>単純〜複雑なワークフロー両対応 | `.github/skills/*/SKILL.md` / `.agents/skills/*/SKILL.md`<br>`.github/prompts/*.prompt.md`（**Local ハーネスのみ**。スキルへの移行が推奨）<br>VS Code Copilot Chat の `/` スラッシュコマンド |
 | **キーフレーズ** | `.claude/skills/*/SKILL.md`（description 重要）<br>Claude が description を読んで文脈に応じて自動ロード | `.github/instructions/*.instructions.md`（`applyTo` 指定で該当ファイルに自動適用）<br>`.github/copilot-instructions.md` は常時適用のルールとして注入される。<br>`/` コマンド（`.github/prompts/*.prompt.md` / `SKILL.md`）は通常手動起動だが、Agent Mode の description やファイルパターンにより自動提案／自動起動されることがある（環境依存）。 |
-| **ペルソナ切り替え** | ⚠ 専用機能なし<br>`CLAUDE.md` 直書き / `skills/persona.xxx` / シムリンク切り替えで代替 | `.github/agents/*.agent.md`<br>役割・ツール・モデルを定義。Planner / Reviewer など会話全体を制御 |
-| ▲ **並列サブ実行** | `.claude/agents/*.md`<br>サブエージェント定義。<br>独立コンテキストで並列実行。<br>主な起動方法：`@agent-<name>` / `@<name>`（@メンション）、`/agents` 管理画面、`claude --agent <name>`（CLI）、`context: fork` を持つ `SKILL.md` 経由の実行、および Claude の自動デリゲーション。 | `.github/agents/`<br>エージェント定義ファイル。<br>独立コンテキストで並列実行されることが多い（Agent Mode）。<br>主な起動方法：Copilot Chat のエージェント選択（Agent Mode）から起動、`/` スラッシュコマンドで `SKILL.md` を直接実行（スキルは `/` で呼び出し）、エージェント実行時に参照される `AGENTS.md`、個人スキルは `~/.copilot/skills/` または `~/.agents/skills/` から。|
-| ■ **スコープ** | `~/.claude/skills/`（個人・全PJ横断）<br>`.claude/skills/`（PJ固有）<br>競合時はプロジェクト側が優先 | `.github/` リポジトリ<br>プロジェクト共有のカスタム指示 / prompt / skills<br>個人スキルは `~/.copilot/skills/` / `~/.agents/skills/` |
+| **ペルソナ切り替え** | `.claude/agents/*.md` のエージェントを、会話全体のエージェントとして使う<br>`claude --agent <name>`、または設定の `agent` | `.github/agents/*.agent.md`<br>役割・ツール・モデルを定義。Planner / Reviewer など会話全体を制御 |
+| ▲ **並列サブ実行** | `.claude/agents/*.md`<br>サブエージェント定義。<br>独立コンテキストで並列実行。<br>主な起動方法：`@agent-<name>`（@メンション）、`/agents` 管理画面、`context: fork` を持つ `SKILL.md` 経由の実行、および Claude の自動デリゲーション。 | `.github/agents/*.agent.md`<br>カスタムエージェントを、サブエージェントとしても使える。<br>独立コンテキストで動き、独立した作業は並列にもできる。<br>呼び出すツールは Copilot ハーネスでは `task`、Local では `runSubagent`。<br>`user-invocable: false` にすると、人の選択肢には出ずサブエージェント専用になる。 |
+| ■ **スコープ** | `~/.claude/skills/`（個人・全PJ横断）<br>`.claude/skills/`（PJ固有）<br>同じ名前があるときは個人側が優先 | `.github/` リポジトリ<br>プロジェクト共有のカスタム指示 / skills / agents<br>個人スキルは `~/.copilot/skills/`（GitHub Docs では `~/.agents/skills/` も） |
 | ■ **補助データ** | `.claude/skills/xxx.templates/`（`SKILL.md` なし）<br>コマンド化しない参照専用データ置き場 | `.github/prompts/` 内 Markdown リンク参照<br>`prompt.md` から `../docs/standards.md` のようにリンク |
 
 > **▲ 並列サブ実行とは**
@@ -81,10 +97,12 @@ Claude Code の `commands/` って、いつの間にか `skills/` に統合さ�
 > | 比較軸 | Claude Code | GitHub Copilot |
 > |--------|------------|----------------|
 > | 設計の主眼 | **どのコンテキストで動かすか** | **どのモデル・ツールで動かすか** |
-> | 制御方法 | `context: fork` で明示的に分岐 | Agent Mode 経由（環境依存） |
+> | 制御方法 | `context: fork`、または Agent ツールで委譲 | サブエージェントとして委譲（Copilot ハーネスは `task` ツール）。`context: fork` は実験的 |
 > | 定義ファイル | `.claude/agents/*.md` | `.github/agents/*.agent.md` |
-> | 定義できる内容 | サブエージェントへの指示 | ペルソナ・使用ツール・モデルまで定義可能 |
-> | 自動デリゲーション | Claude が description を見て自動で委譲 | 主にユーザーが Agent Mode で選択して起動 |
+> | 定義できる内容 | 指示・使用ツール（`tools`）・モデル（`model`）・読み込むスキル（`skills`）など | ペルソナ・使用ツール・モデル・読み込むスキル（`skills`。Copilot ハーネスのみ）など |
+> | 自動デリゲーション | Claude が description を見て自動で委譲 | メインのエージェントが、カスタムエージェントをサブエージェントとして呼べる。`disable-model-invocation: true` で禁止できる |
+>
+> 「設計の主眼」の行は、5月版を書いたときの見方です。12月時点では、どちらもエージェントごとにツールとモデルを決められ、違いは小さくなっています。
 
 ---
 
@@ -104,11 +122,17 @@ Claude Code の `commands/` って、いつの間にか `skills/` に統合さ�
 | 機能 | Copilot | Claude Code | 備考 |
 |------|:-------:|:-----------:|------|
 | `SKILL.md`（Agent Skills Open Standard） | ✅ | ✅ | スキルの共通形式 |
-| `.prompt.md`（手動起動プロンプト） | ✅ | ❌ | Copilot専用（スキルで代替可） |
+| `.prompt.md`（手動起動プロンプト） | ⚠️ | ❌ | Copilot の Local ハーネスのみ（2027年2月に廃止予定）。スキルへの移行が推奨 |
 | スキル自動起動 | ✅ | ✅ | description ベースで自動起動 |
 | スキル手動起動（スラッシュコマンド） | ✅ | ✅ | `/スキル名` |
-| `context: fork`（サブエージェント分離） | ❌ | ✅ | Claude Code独自拡張 |
-| `agent:` フィールド | ❌ | ✅ | Claude Code独自拡張 |
+| `user-invocable` / `disable-model-invocation` | ✅ | ✅ | 人が起動できるか / AI が起動できるか |
+| `context: fork`（サブエージェント分離） | ⚠️ | ✅ | Copilot は実験的。設定 `github.copilot.chat.skillTool.enabled` を有効にする |
+| `agent:` フィールド（fork で使うエージェントの指定） | ❌ | ✅ | Copilot の SKILL.md の項目には見当たらない |
+| カスタムエージェントにスキルを読み込ませる（`skills:`） | ⚠️ | ✅ | Copilot は Copilot ハーネスのみ（Local は不可） |
+| フック | ⚠️ | ✅ | Copilot はプレビュー。`.github/hooks/*.json` など |
+| エージェント間のハンドオフ（`handoffs:`） | ⚠️ | ❌ | Copilot の Local ハーネスのみ |
+
+出典：[Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)、[Custom agent file reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference)、[Hooks](https://code.visualstudio.com/docs/agent-customization/hooks)（いずれも VS Code Docs）、[Extend Claude with skills（Claude Code Docs）](https://code.claude.com/docs/en/skills)
 
 ---
 
@@ -119,13 +143,20 @@ GitHub Copilot と Claude Code のカスタマイズ機能を整理すると、�
 - **GitHub Copilot**：IDE に深く統合されたフロー重視の設計。ファイル種別ごとの細かい指示切り替えが得意。
 - **Claude Code**：ターミナルファーストの自律エージェント設計。`context: fork` によるサブエージェント分離など、大規模・複雑なタスクの委譲に強み。
 
-どちらが優れているかではなく、**タスクの性質に応じて使い分け**、あるいは**両方を組み合わせる**のが 2026年現在のベストプラクティスです。Claude Code は Copilot Pro+ / Enterprise プランから外部エージェントとして呼び出せるようになっているため、Copilot ワークフローの中から Claude Code に委譲する構成も可能です。（※ 要出典。公式発表の確認を推奨します）
+どちらが優れているかではなく、**タスクの性質に応じて使い分け**、あるいは**両方を組み合わせる**のが 2026年現在のベストプラクティスです。
+2026年12月時点では、VS Code の中で **Claude ハーネス**を選ぶこともできます。VS Code に組み込まれた Claude Agent SDK で動き、`CLAUDE.md` や `.claude/skills/` を読み込みます。GitHub Copilot のサブスクリプション経由のモデルか、Claude の API キーで使えます（[Agent harnesses - VS Code Docs](https://code.visualstudio.com/docs/agents/run/agent-harnesses)）。
 
 ---
 
 ## GitHub Copilot のカスタマイズ機能
 
 GitHub Copilot のカスタマイズには「カスタム指示・プロンプトファイル・エージェントスキル・AGENTS.md」の4種類があります。それぞれ役割が異なります。
+このほかに、カスタムエージェントとフックがあります（この章の5・6）。
+
+:::note warn
+どのファイルが読み込まれるかは、VS Code で選んだハーネスによって変わります。たとえば、カスタム指示として Copilot ハーネスと Local ハーネスは `.github/copilot-instructions.md` か `AGENTS.md` を、Claude ハーネスは `CLAUDE.md` を読みます（[Custom instructions - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）。
+Copilot ハーネスでモデルに Claude を選んでも、Claude ハーネスには切り替わりません（「Choosing a Claude model in a Copilot session, for example, doesn't switch to the Claude harness.」同ページ）。
+:::
 
 ### 1. カスタム指示（Custom Instructions）
 
@@ -208,6 +239,11 @@ VS Code Copilot Chat の個人スキルは `~/.copilot/skills/` または `~/.ag
 
 **対応環境：** VS Code / Visual Studio / JetBrains のみ（GitHub.com の Copilot は非対応）
 
+:::note warn
+2026年12月時点の VS Code では、プロンプトファイルは **Local ハーネスでだけ**動きます（「Prompt files run only in **Local** harness sessions」[Prompt files - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/prompt-files)）。
+Local ハーネスは 2027年2月に廃止予定で、公式ドキュメントは既存のプロンプトファイルをスキルに移すこと、新しく作るならスキルにすることを勧めています（「For new reusable workflows, create an agent skill.」同ページ）。
+:::
+
 **記述例：** `.github/prompts/review.prompt.md`
 
 ```markdown
@@ -220,10 +256,10 @@ VS Code Copilot Chat の個人スキルは `~/.copilot/skills/` または `~/.ag
 - [ ] テストカバレッジ
 - [ ] 命名規則の一貫性
 
-対象ファイル: {{selection}}
+対象ファイル: ${selection}
 ```
 
-`{{selection}}` のようにテンプレート変数も利用できます。
+`${selection}` のような組み込みの変数や、`${input:variableName}` のような入力変数も利用できます（[Prompt files - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/prompt-files)）。5月版の `{{selection}}` は、今のドキュメントの書き方に合わせて直しました。
 
 ---
 
@@ -301,6 +337,61 @@ description: 指定されたソースファイルのユニットテストを生�
 ただし、VSCode 1.122.0 で、Agent(~/.github/agents/)から `~/.agents/skills/` 下の Skill.md を読み込む構成にしていると、「ワークスペースにありません」となり、自動的に読み込んでくれません。
 VSCode 1.122.0 時点の確認では、Agents がスキルを探すのは `.copilot` と `.claude` 配下に限られます。
 そのため、VSCode を使用する場合は `~/.copilot/skills/` への配置を推奨します。
+
+**2026年12月の追記：** VS Code のドキュメントでは、スキルの置き場所がハーネスごとに示されるようになりました。
+
+| ハーネス | プロジェクト | 個人 |
+|---|---|---|
+| Copilot | `.github/skills/` | `~/.copilot/skills/` |
+| Claude | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Local（廃止予定） | Copilot と同じ。加えて `.claude/skills/`・`.agents/skills/` | Copilot と同じ。加えて `~/.claude/skills/`・`~/.agents/skills/` |
+
+この表は「ハーネスごとに使える場所を1つずつ示したもので、認識されるすべての場所ではない」と書かれています（[Agent Skills reference - VS Code Docs](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)）。
+VS Code の Copilot ハーネスで使うなら、上の推奨どおり `~/.copilot/skills/` に置くのが確実です。
+
+### 5. カスタムエージェント（Custom Agents）
+
+**ファイル形式：** `.github/agents/*.agent.md`（個人は `~/.copilot/agents/`）
+
+エージェントの役割・使うツール・モデルを定義します。人がエージェントの一覧から選んで使うほか、**ほかのエージェントからサブエージェントとして呼ぶ**こともできます。
+
+**記述例：** `.github/agents/design-reviewer.agent.md`
+
+```markdown
+---
+name: design-reviewer
+description: 設計書をレビューし、指摘を重大・軽微に分けて書く
+user-invocable: false
+tools: ['read', 'search']
+skills:
+  - design-conventions
+---
+
+あなたは設計書のレビュー担当です。設計書は直さず、指摘だけを書く。
+```
+
+主な項目は次のとおりです（[Custom agent file reference - VS Code Docs](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference)）。
+
+| 項目 | 説明 | 使えるハーネス |
+|---|---|---|
+| `tools` | 使えるツール。Copilot ハーネスでは `execute`・`read`・`edit`・`search`・`agent`・`web`・`todo` の別名を使う | 両方 |
+| `model` | 使うモデル | 両方 |
+| `user-invocable` | `false` にすると人の選択肢に出ない（サブエージェント専用になる） | 両方 |
+| `disable-model-invocation` | `true` にすると、ほかのエージェントからサブエージェントとして呼べない | 両方 |
+| `skills` | 読み込ませるスキル | Copilot のみ |
+| `hooks` | このエージェントの間だけ有効なフック | 両方 |
+| `agents` | サブエージェントとして呼べるエージェントを絞る | Local のみ |
+| `handoffs` | 応答の後に、別のエージェントへ切り替えるボタンを出す | Local のみ |
+
+5月版にあった `infer` は廃止され、`user-invocable` と `disable-model-invocation` に置き換わりました。
+
+### 6. フック（Agent hooks）
+
+エージェントが動く決まったタイミング（ツールの実行前後、終了時など）で、スクリプトを実行します。VS Code では**プレビュー**の機能です（[Hooks - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/hooks)）。
+
+- 置き場所は、リポジトリなら `.github/hooks/*.json`、個人なら `~/.copilot/hooks/` です。リポジトリの `.claude/settings.json` に書いたフックも読み込まれます（[Hooks reference - GitHub Docs](https://docs.github.com/en/copilot/reference/hooks-reference)）。
+- 終了時のイベント（`agentStop`・`subagentStop`）では、作業を止めずに続けさせることができます。
 
 ### 関係図
 
@@ -407,7 +498,9 @@ Claude Code 固有の重要なフィールドが2つあります。
 | フィールド | 値 | 説明 |
 |------------|----|------|
 | `context`  | `fork` | メイン会話と**切り離された独立コンテキスト**でスキルを実行 |
-| `agent`    | `Explore` / `Plan` / `general-purpose` | `context: fork` 時に使用するサブエージェントの種類 |
+| `agent`    | `Explore` / `Plan` / `general-purpose` / `.claude/agents/` の自作エージェント | `context: fork` 時に使用するサブエージェントの種類 |
+
+2026年12月時点では、Copilot も `context: fork` に対応しました（実験的）。`agent` は、今も Claude Code にしかありません。
 
 **記述例：** `SKILL.md`（`context: fork` 使用例）
 
@@ -528,7 +621,9 @@ flowchart LR
 
 #### スキルの互換性
 
-SKILL.md の基本形式（`name`・`description` のフロントマター + Markdown の指示本文）はどちらのエージェントでも動作します。ただし、`context: fork` や `agent:` といった**Claude Code 独自フィールドは Copilot では無視**されます（エラーにはなりません）。
+SKILL.md の基本形式（`name`・`description` のフロントマター + Markdown の指示本文）はどちらのエージェントでも動作します。
+2026年12月時点の VS Code のドキュメントでは、Copilot の SKILL.md の項目は `name`・`description`・`argument-hint`・`user-invocable`・`disable-model-invocation`・`context` です（[Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)）。
+`context: fork` は Copilot でも使えます（実験的）。`agent:` など、この一覧にない Claude Code の項目を Copilot がどう扱うか（無視するのか）は、ドキュメントでは確認できませんでした。
 
 ---
 
@@ -537,8 +632,17 @@ SKILL.md の基本形式（`name`・`description` のフロントマター + Mar
 ### 公式ドキュメント
 
 - [GitHub Copilot features（GitHub Docs）](https://docs.github.com/en/copilot/get-started/features)
-- [Use prompt files in VS Code（VS Code Docs）](https://code.visualstudio.com/docs/copilot/customization/prompt-files)
-- [Use Agent Skills in VS Code（VS Code Docs）](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
+- [Use prompt files in VS Code（VS Code Docs）](https://code.visualstudio.com/docs/agent-customization/prompt-files)
+- [Use Agent Skills in VS Code（VS Code Docs）](https://code.visualstudio.com/docs/agent-customization/agent-skills)
+- [Agent Skills reference（VS Code Docs）](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
+- [Custom agents in VS Code（VS Code Docs）](https://code.visualstudio.com/docs/agent-customization/custom-agents)
+- [Custom agent file reference（VS Code Docs）](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference)
+- [Use subagents in Visual Studio Code（VS Code Docs）](https://code.visualstudio.com/docs/agents/run/subagents)
+- [Custom instructions（VS Code Docs）](https://code.visualstudio.com/docs/agent-customization/custom-instructions)
+- [Agent harnesses（VS Code Docs）](https://code.visualstudio.com/docs/agents/run/agent-harnesses)
+- [Hooks（VS Code Docs）](https://code.visualstudio.com/docs/agent-customization/hooks)
+- [Hooks reference（GitHub Docs）](https://docs.github.com/en/copilot/reference/hooks-reference)
+- [Create custom subagents（Claude Code Docs）](https://code.claude.com/docs/en/sub-agents)
 - [Adding repository custom instructions for GitHub Copilot（GitHub Docs）](https://docs.github.com/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot)
 - [About agent skills（GitHub Docs）](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
 - [Copilot coding agent now supports AGENTS.md（GitHub Changelog）](https://github.blog/changelog/2025-08-28-copilot-coding-agent-now-supports-agents-md-custom-instructions/)
