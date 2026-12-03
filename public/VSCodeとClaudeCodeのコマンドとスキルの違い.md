@@ -40,7 +40,7 @@ Claude Code の `commands/` って、いつの間にか `skills/` に統合さ�
 - **Copilot にもフック**ができました（VS Code ではプレビュー）。
 - Claude Code でも、`claude --agent <name>` で会話全体を1つのエージェントとして動かせます（[Create custom subagents - Claude Code Docs](https://code.claude.com/docs/en/sub-agents)）。5月版の「ペルソナ切り替えの専用機能なし」を直しました。
 
-スキルとエージェントをつないで動かす方法（指揮役のエージェント、工程のつなぎ方、フックでの確認）は、「Claude Code のスキルとサブエージェントをどうつなぐか」<!-- TODO: 記事の公開後に URL のリンクにする -->にまとめています。
+スキルとエージェントをつないで動かす方法（指揮役のエージェント、工程のつなぎ方、フックでの確認）は、「[Claude Code のスキルとサブエージェントをどうつなぐか](https://qiita.com/gataca27/items/0f848fe6916eae5e7628)」にまとめています。
 
 ---
 
@@ -655,6 +655,10 @@ SKILL.md の基本形式（`name`・`description` のフロントマター + Mar
 - [github/awesome-copilot](https://github.com/github/awesome-copilot)
 - [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code)
 - [VoltAgent/awesome-agent-skills（1000+ skills）](https://github.com/VoltAgent/awesome-agent-skills)
+
+### 関連記事
+
+- [Claude Code のスキルとサブエージェントをどうつなぐか：Coordinator・Sequential・Gate・Parallel の4パターン](https://qiita.com/gataca27/items/0f848fe6916eae5e7628)
 
 ### 比較記事
 
