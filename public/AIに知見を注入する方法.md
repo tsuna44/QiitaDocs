@@ -54,7 +54,7 @@ agreed_posting_campaign_term: false
 :::note info
 例は Claude Code と GitHub Copilot（VS Code）のファイル名で書いています。考え方はほかのAIエージェントにも当てはまります。
 ファイルの置き場所や読み込みの細かい違いは、各ツールの公式ドキュメントを確認してください。
-ツールの仕様や引用したドキュメントの内容は、2026年11月時点のものです。
+ツールの仕様や引用したドキュメントの内容は、2026年11月時点のものです。1章の「今のモデルの性質に合わせて書く」と、モデルの見直しについての追記は、2026年12月時点のものです。
 :::
 
 ## 要点
@@ -170,6 +170,61 @@ Claude の Agent Skills のドキュメントでは、次の3段階で説明さ�
 - [GitHub Copilot の「AIへの指示書」まとめ](https://qiita.com/gataca27/items/aa0b87bdf13e2219d6c1)
 
 この記事では「何をどう書くか」に絞ります。
+:::
+
+### 今のモデルの性質に合わせて書く
+
+同じ指示書でも、モデルによって受け取り方が変わります。
+Anthropic の公式ガイド（[Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)）には、指示書の書き方に直接関わる性質が書かれています。
+
+**① 書いたとおりに受け取る。書いていないことは補わない**
+
+> Claude Sonnet 5 interprets prompts literally and explicitly, particularly at lower effort levels. It does not silently generalize an instruction from one item to another, and it does not infer requests you didn't make.
+>
+> （Claude Sonnet 5 は、プロンプトを文字どおり、明示されたとおりに解釈します。effort が低いときは特にそうです。ある項目への指示を、黙ってほかの項目に広げることはせず、頼まれていないことを推し量ることもしません。）
+>
+> — [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5)
+
+「察してくれる」ことを前提にせず、**どこまでに適用するか（範囲）をはっきり書きます**。
+たとえば「このファイルの命名を直して」と書くと、同じ問題がほかのファイルにあっても直さないことがあります。全体に適用したいなら、そう書きます。
+
+**② 強い言い方は、過剰に反応させることがある**
+
+> Where you might have said "CRITICAL: You MUST use this tool when...," you can use more normal prompting such as "Use this tool when..." instead.
+>
+> （以前なら「CRITICAL: You MUST use this tool when...」と書いていたところは、「Use this tool when...」のような普通の書き方で足ります。）
+>
+> — [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+
+ガイドは、以前のモデル向けに入れた強い言い方が、今のモデルでは過剰な反応につながると説明しています（「The fix is to soften any aggressive language.」）。
+ただし、この説明は Claude Opus 4.5・4.6 についての項に書かれたものです。ガイド自身も「Treat a technique that names a model as measured on that model.」（モデル名の付いたテクニックは、そのモデルで測ったものとして扱う）としています。使っているモデルで試して確かめてください。
+
+**③ 指示にも理由を添える**
+
+> Providing context or motivation behind your instructions, such as explaining to Claude why such behavior is important, can give Claude more information about your goals and help it deliver more targeted responses.
+>
+> （指示の背景や動機、たとえばその振る舞いがなぜ大事かを説明すると、Claude は目的をよりよく理解し、より的確に応えられます。）
+>
+> — [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+
+ガイドの例では、「NEVER use ellipses」とだけ書くより、「読み上げエンジンが発音できないので、省略記号は使わない」と理由を書く方がよい、としています。理由があれば、書かれていない似た場面にも応用できるからです（「Claude can generalize from the explanation.」）。
+5章 Step 4 のナレッジの書き方で「理由も書く」としているのと同じ考え方を、スキルや常時読み込みの指示書にも使います。
+
+また、「〜しない」と禁止だけを書くより、**代わりに何をするか**を書くよう勧められています（「Tell Claude what to do instead of what not to do」）。
+
+**④ 「ステップバイステップで考えて」は、多くの場合いらない**
+
+Claude の最新モデル（Fable 5.x、Opus 5.5 など）は、答える前に考える処理（thinking）が常に動いています（「thinking is always on and adaptive thinking is the only mode」[Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)）。
+考えが浅いと感じたときは、プロンプトで工夫するより、**effort（推論の深さ）の設定を上げる**よう勧められています。
+
+> If you observe shallow reasoning on complex problems, raise effort to `high` or `xhigh` rather than prompting around it.
+>
+> — [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5)
+
+OpenAI も、推論モデルについて「"think step by step" は性能を上げないことがあり、妨げることもある」と書いています（[Reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices)）。
+
+:::note warn
+ここに書いた性質は、モデルが変わるとまた変わります。指示書は、モデルを変えたら見直します（5章 Step 6）。
 :::
 
 ## 2. 人向けの手順書をそのまま渡すと、なぜうまくいかないのか
@@ -697,6 +752,9 @@ Claude のスキル作成のベストプラクティスに沿って説明しま�
 - 悪い例：`ドキュメントを手伝う`（何をするのか、いつ使うのか分からない）
 - 良い例：`仕様書（docs/specs/ 配下）にもとづいて、機能を設計・実装・検証する。新機能の追加や、既存機能の変更を頼まれたときに使う。`
 
+説明には長さの上限があります。Claude Code では、スキルの一覧に出る説明が 1,536 文字で切り捨てられます（[Extend Claude with skills](https://code.claude.com/docs/en/skills)）。VS Code（GitHub Copilot）の `description` は最大 1,024 文字です（[Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)）。
+大事な使いどころは、説明の最初の方に書きます。
+
 ##### ② AIが知っていることは書かない
 
 ベストプラクティスには「Claude はすでにとても賢い、と考える」「Claude がまだ知らないことだけを書く」とあります。
@@ -960,6 +1018,17 @@ Claude B の動きを観察し、うまくいかなかった点を Claude A に�
 運用が始まってからも、**AIが同じ種類の間違いを繰り返したら、指示書の修正を検討します**。
 チャットで「違う、そうじゃなくて〜」と訂正しても、次の会話に引き継がれるとは限りません。会話をまたぐ記憶の有無や動作はツールによって異なるため、再発する重要な間違いは指示書などに記録します。
 
+**使うモデルを変えたときも、指示書を見直します。**
+以前のモデルが守らなかったので強く書いた指示が、新しいモデルでは効きすぎることがあります。Anthropic のガイドにも、モデルの更新にあわせて次のように書かれています。
+
+> Remove over-prompting. Tools that undertriggered in previous models are likely to trigger appropriately now.
+>
+> （過剰な指示を外してください。以前のモデルでは使われにくかったツールも、今は適切に使われるはずです。）
+>
+> — [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+
+Step 0 のシナリオを新しいモデルで流し直し、「やりすぎ」が出ていないか、強い言い方や細かすぎる手順を外しても結果が変わらないかを確かめます。
+
 ## 6. ベテランの知見をAIに注入する
 
 「ベテランの知見をAIに渡して、AIでも同じ品質で実装できるようにしたい」場合も、この記事の考え方がそのまま使えます。
@@ -1162,6 +1231,8 @@ HumanLayer の記事「[Writing a good CLAUDE.md](https://www.humanlayer.dev/blo
 - [ ] 同じ内容を複数の場所に書いていない
 - [ ] 用語が統一されている
 - [ ] 指示書なしのときと比べて、結果が良くなることを確かめた
+- [ ] 指示に理由を添え、適用する範囲をはっきり書いている。「CRITICAL」「MUST」のような強い言い方に頼っていない
+- [ ] 使うモデルを変えたら、シナリオを流し直して指示書を見直している
 
 **スキル**
 - [ ] スキルの粒度（工程ごとか、変更の種類ごとか）を、理由を持って決めている。似たスキルが増えすぎていない
@@ -1211,6 +1282,11 @@ HumanLayer の記事「[Writing a good CLAUDE.md](https://www.humanlayer.dev/blo
 
 - [Skill authoring best practices - Claude Docs](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 - [Agent Skills overview - Claude Docs](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
+- [Prompting best practices - Claude Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Prompting Claude Sonnet 5 - Claude Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5)
+- [Reasoning best practices - OpenAI API Docs](https://developers.openai.com/api/docs/guides/reasoning-best-practices)
+- [Extend Claude with skills - Claude Code Docs](https://code.claude.com/docs/en/skills)
+- [Agent Skills reference - Visual Studio Code Docs](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
 - [Effective context engineering for AI agents - Anthropic Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [Manage Claude's memory - Claude Code Docs](https://code.claude.com/docs/en/memory)
 - [Best practices for Claude Code - Claude Code Docs](https://code.claude.com/docs/en/best-practices)
