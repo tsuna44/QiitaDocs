@@ -42,13 +42,17 @@ agreed_posting_campaign_term: false
 
 - **[簡単コピペでClaude Codeに144種類のエージェントチームを作成 ── agency-agentsという40Kスター超のAIエージェント集を使いこなす](https://qiita.com/nogataka/items/5b5747f619e6eb745436?mc_cid=efbfc7b0b9&mc_eid=76fb3147c5)**
   
+- **[「エフォートは高いほど賢い」は半分ウソ――Claudeの5段階の違いと、公式が勧める使い分け](https://note.com/si_mosu/n/n8d17ed0aaba7?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)**  
+  エフォートは賢さではなくトークン量の目安。公式ドキュメントと論文をもとに、Claude Code・アプリ・APIでの設定方法と使い分けを整理。
+
 ## スラッシュコマンドやSkillsなどの作り方
 
 - **[【GitHub Copilot講座】スラッシュコマンドを使ってみよう](https://pikawaka.com/curriculums/github-copilot/how-to-use-slash-commands-github-copilot)**  
   GitHub Copilotのスラッシュコマンド基礎講座。
 
 - **[カスタムインストラクションの一歩先！GitHub Copilot への指示を分割管理しよう](https://zenn.dev/microsoft/articles/ghcp-reusable-prompt-files)**  
-  プロンプトファイルで指示を分割管理し、可読性と保守性を向上。
+  プロンプトファイルで指示を分割管理し、可読性と保守性を向上。  
+  ※2026年12月時点：VS Code のプロンプトファイル（`.prompt.md`）は Local ハーネスでだけ動き、Local ハーネスは2027年2月に廃止予定です。新しく作るならスキル（`SKILL.md`）にしましょう（[Prompt files - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/prompt-files)）。
 
 - **[Claude Code Agent Skills 入門](https://blog.serverworks.co.jp/claude-code-agent-skills-guide)**  
   Claude CodeのSkills機能の基本的な使い方と実装方法。
@@ -67,7 +71,8 @@ agreed_posting_campaign_term: false
 
 - [GitHub Copilotエージェントで学ぶ、新しいプログラミングの思考法：AIを使いこなす「指示力」とは？](https://note.com/miyuki_engineer/n/n17c7e8b2afc2?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)
 
-- [AIに「最高の仕事」をさせる！プロンプト作成のすごい技術（2025年最新版）](https://note.com/edwardcyber/n/n25a61a4192c2?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)
+- [AIに「最高の仕事」をさせる！プロンプト作成のすごい技術（2025年最新版）](https://note.com/edwardcyber/n/n25a61a4192c2?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)  
+  ※2026年12月時点：推論（thinking）を備えた最新モデルでは、「ステップバイステップで考えて」という指示は不要なことが多いです。浅いと感じたら、プロンプトで工夫するより effort（推論の深さ）の設定を上げることが勧められています（[Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)、[OpenAI](https://developers.openai.com/api/docs/guides/reasoning-best-practices)）。構造化・お手本・出力形式の指定は今も有効です。
 
 - [AIを味方につけるためのスキルマップ〜 "全部できる"より、"AIに任せる力"を持とう 〜](https://note.com/bipsolution77/n/n4a13a2acc567?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)
 
@@ -75,11 +80,13 @@ agreed_posting_campaign_term: false
 
 - [【悪用厳禁】ChatGPTに「神プロンプト」を書かせる秘密の呪文](https://note.com/ronaffi/n/n503c38e843a6?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)
 
-- [GitHub Copilot Agent モードで毎回打ってるプロンプトを楽に入力したい…！！！](https://zenn.dev/microsoft/articles/github-copilot-agent-prompts-template)
+- [GitHub Copilot Agent モードで毎回打ってるプロンプトを楽に入力したい…！！！](https://zenn.dev/microsoft/articles/github-copilot-agent-prompts-template)  
+  ※2026年12月時点：VS Code のプロンプトファイル（`.prompt.md`）は Local ハーネスでだけ動き、Local ハーネスは2027年2月に廃止予定です。新しく作るならスキル（`SKILL.md`）にしましょう（[Prompt files - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/prompt-files)）。
 
 - [プロンプトエンジニアリングfor Github Copilot](https://qiita.com/hokutoh/items/4a5447833721fe8390d9)
 
-- [GitHub Copilot: 毎回指示しているのをプロンプトファイル化する方法。これで毎回コマンド入力１回だけで実行・完結できるようにする。](https://qiita.com/masakinihirota/items/7c9691507efb46fa43a0)
+- [GitHub Copilot: 毎回指示しているのをプロンプトファイル化する方法。これで毎回コマンド入力１回だけで実行・完結できるようにする。](https://qiita.com/masakinihirota/items/7c9691507efb46fa43a0)  
+  ※2026年12月時点：VS Code のプロンプトファイル（`.prompt.md`）は Local ハーネスでだけ動き、Local ハーネスは2027年2月に廃止予定です。新しく作るならスキル（`SKILL.md`）にしましょう（[Prompt files - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/prompt-files)）。
 
 - [プロンプト力なんて新しくない](https://note.com/kingcony/n/n27c04a47b17e?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)
 
@@ -95,6 +102,9 @@ agreed_posting_campaign_term: false
 -  **[「あなたはプロの編集者です」と書いてもAIは賢くならない――2410問で判明した本当の使い方](https://note.com/si_mosu/n/n26afc6188896?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)**
 
 - [プロンプトを手で書くのは、もう時代遅れ。AIがAIを作る「ダイナミックワークフロー」の話](https://note.com/novel_lotus3651/n/n8b4ce1d64ed6?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)
+
+- **[AI感を消す文章の書き方｜スタイルガイドと編集チェックリスト](https://colet-lab.jp/column/ai-system/ai-writing-guidelines-tone-and-manner/)**  
+  「AI感」は、読者像・語り手・評価軸が決まっていないことから生まれる。スタイルガイドを作ってAIに毎回渡し、下書きは人が手で崩す、という進め方。
 
 # skills
 
@@ -120,6 +130,9 @@ agreed_posting_campaign_term: false
 
 - **[なぜ AI エージェントを使った開発はすぐカオスになるのか - コンテキスト汚染を防ぐ「保証駆動開発」という考え方 #PERSOL CAREER Advent Calendar2025](https://techtekt.persol-career.co.jp/entry/tech/251209_02)**  
   エージェント開発が失敗する根本原因。保証駆動開発での解決方法。
+
+- **[AI に作業を渡す指示書の型｜手順・対象・完了条件、禁止を先に。1 日 29 回渡して分かった失敗 3 つ](https://note.com/sin_lifeupdate/n/n5e003a7ff6a9?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)**  
+  会話する本体と作業役のClaudeを分け、指示書（手順・対象・完了条件・禁止事項）で作業を渡す実践報告。失敗例3つ付き。
 
 # コンテキストエンジニアリング
 
@@ -212,6 +225,9 @@ agreed_posting_campaign_term: false
 - **[Claude Codeで実践する仕様(スペック)駆動開発入門](https://yoshidashingo.com/entry/sdd-with-claude_code)**  
   Claude Code利用者向けSDD入門。実装例を示した初級向け解説。
 
+- **[生成AIに"伝わる"設計書の書き方 ― 曖昧さを消す構造・単一ソース・用語定義](https://qiita.com/nogataka/items/704b21196b8af9296f43)**  
+  AIが設計書を読み違える理由と、見出し・表での構造化、同じ事実を1か所に集約する単一ソース化、用語の定義の3つの対策。修正前後の例付き。
+
 ## バイブコーディング
 
 - **[Claude Codeで100個のファイルが爆誕した話](https://qiita.com/ktdatascience/items/dcbf914e2f341564e7ef)**  
@@ -244,6 +260,9 @@ agreed_posting_campaign_term: false
 
 - **[コードレビュー、AIに"チーム"でやらせたら想像以上に良かった](https://note.com/nyle_engineer/n/nd9aa4c5f2825?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)**  
 早速、試してみようと思いました。
+
+- **[テスト設計を自動化！Claude Artifactsを利用したQA基盤『MirraQ』](https://tech.mirrativ.stream/entry/2026/12/01/110310)**  
+  Claudeのスキルと Artifacts で、テスト項目書と工数見積もりを自動生成するQA基盤の事例。「AIに任せすぎない」ための4つのルール付き。
 
 # 気をつけたい事例
 - [生成AIの「後始末」に追われるプロたち。そのコスト、一体誰が払うのか？](https://note.com/kurihara_y_dyla/n/nc1df6a06cabb?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)
@@ -289,18 +308,25 @@ agreed_posting_campaign_term: false
 新人さんに限らない話ではありますが。
 
 - [AIで仕事は本当に速くなったのか?測ったら衝撃の結果だった――5つの研究で見る「体感はアテにならない」問題](https://note.com/si_mosu/n/n4cb506e331d3?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)
-- 
+
+- **[２４％の熟練プログラマが、AIで作業が高速化したと感じたのに、完成が１９％遅くなった理由](https://note.com/lolo_kiko/n/n4c1788cb6dad?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)**  
+  速くなったと感じたのに実測では遅くなった、という METR の実証試験を紹介。テストを先に決める、生成役と検証役を分けるなどの品質ゲートを提案。
+
 # 生成AI適用時のポイント
 
 - [なぜAI活用は「空回り」で終わる？ガートナーが伝授、能力を引き出す“3つの秘策”](https://www.sbbit.jp/article/cont1/183063)
 
-- [AIが“欲しいコード”を生成してくれる確率は1割以下？　“ガチャ要素”から逃れられない状況下での適切な使い方 [1/2]](https://logmi.jp/main/career/332729)
+- [AIが“欲しいコード”を生成してくれる確率は1割以下？　“ガチャ要素”から逃れられない状況下での適切な使い方 [1/2]](https://logmi.jp/main/career/332729)  
+  ※2025年秋の講演です。モデルの挙動は当時のものです（今のモデルで同じかは確認していません）。レビューする・小さく分ける・手順書を作るといった対策は今も有効です。
 
-- [生成AIは意外とサボる？　エンジニアが語るAIの苦手な作業・得意な作業の例](https://logmi.jp/main/technology/332726)
+- [生成AIは意外とサボる？　エンジニアが語るAIの苦手な作業・得意な作業の例](https://logmi.jp/main/technology/332726)  
+  ※2025年秋の講演です。モデルの挙動は当時のものです（今のモデルで同じかは確認していません）。レビューする・小さく分ける・手順書を作るといった対策は今も有効です。
 
-- [設計書にソースコードを書く、参考リンクを無視…　AIの“サボり開発”を防ぐためにエンジニアが持つべき視点](https://logmi.jp/main/technology/332727)
+- [設計書にソースコードを書く、参考リンクを無視…　AIの“サボり開発”を防ぐためにエンジニアが持つべき視点](https://logmi.jp/main/technology/332727)  
+  ※2025年秋の講演です。モデルの挙動は当時のものです（今のモデルで同じかは確認していません）。レビューする・小さく分ける・手順書を作るといった対策は今も有効です。
 -　[AIリテラシーの本質は「疑う力」だ。Anthropicの1万件調査が突きつけた現代人への警告](https://ichioshi.smt.docomo.ne.jp/articles/news/76623) 
-- [AIで効率化のはずが“1人デスマーチ状態”に　開発現場にはびこる“サボるAI問題”](https://logmi.jp/main/technology/332728)
+- [AIで効率化のはずが“1人デスマーチ状態”に　開発現場にはびこる“サボるAI問題”](https://logmi.jp/main/technology/332728)  
+  ※2025年秋の講演です。モデルの挙動は当時のものです（今のモデルで同じかは確認していません）。レビューする・小さく分ける・手順書を作るといった対策は今も有効です。
 - [AIにコードを書かせまくると検査コストが爆発すると専門家が指摘、生成量を減らす考え方が重要](https://gigazine.net/news/20260529-ai-code-generation/)
 - [AIで成果が出る人はたった2%—残り98%との決定的な差](https://note.com/mugimugi92/n/nbf64a8561c0d?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)
 
@@ -330,6 +356,9 @@ Claude Code だけでなく、生成AIを利用する時の基本。
 
 - **[プロンプトを手で書くのは、もう時代遅れ。AIがAIを作る「ダイナミックワークフロー」の話](https://note.com/novel_lotus3651/n/n8b4ce1d64ed6?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)**  
 『確実に同じ結果がほしい作業はスクリプト寄りに、柔軟さがほしい作業はエージェント寄りに』という言葉、今、開発してる「生成AI支援でのXDDPツール」で生成AIさんからも言われました。ついつい、モリモリで生成AIさんに任せようとしちゃうんですよね。反省。
+
+- **[理解をあきらめないAI駆動開発 ——開発の流れに「理解の工程」を織り込む6つの実践](https://note.com/assuredjp/n/n6ec5f6544e0c?external_type=smart_news&external_position=original_link&rt=external&sub_rt=smart_news)**  
+  AIがコードを書くことで溜まる「認知負債」への対策。計画の根拠を明示させる、理解してから判断するスキルなど6つの実践。
 
 # 生成AI学習
 - [AI Learning Essentials](https://www.nvidia.com/ja-jp/learn/ai-learning-essentials/)  
