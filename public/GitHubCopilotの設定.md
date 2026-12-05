@@ -18,6 +18,10 @@ posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---
 
+:::note info
+この記事を含む7本の記事の要点を、1ページにまとめました。全体をつかみたいときは「[【まとめ】AIエージェントに開発を任せるための7記事のエッセンス](https://qiita.com/gataca27/items/3a298cbb9290316d27e5)」をご覧ください。
+:::
+
 GitHub Copilot に読ませる Markdown ファイル（`copilot-instructions.md`、`*.instructions.md`、`SKILL.md`、`AGENTS.md`、`*.agent.md`）は種類が増え、置ける場所も増えてきました。
 どれに何を書けばよいのか、長い手順書はどこに置けば守ってもらえるのか、VS Code と Copilot CLI で扱いが違うのか。毎回調べ直しているので、公式ドキュメントをもとに整理しました。
 

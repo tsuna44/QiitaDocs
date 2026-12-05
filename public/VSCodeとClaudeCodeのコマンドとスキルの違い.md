@@ -18,6 +18,10 @@ agreed_posting_campaign_term: false
 
 # GitHub Copilot と Claude Code のプロンプト・スキル・エージェント機能の比較（2026年12月版）
 
+:::note info
+この記事を含む7本の記事の要点を、1ページにまとめました。全体をつかみたいときは「[【まとめ】AIエージェントに開発を任せるための7記事のエッセンス](https://qiita.com/gataca27/items/3a298cbb9290316d27e5)」をご覧ください。
+:::
+
 GitHub Copilot と Claude Code はどちらもエディタ統合型のAIコーディングアシスタントですが、カスタマイズの仕組みが異なり、いつも混乱してしまうので、Claude Sonnet 4.6 に整理してもらいました。  
 備忘録として 2026.5時点での「カスタム指示・プロンプト・スキル・エージェント」の仕様を書いておきます。
 
