@@ -30,7 +30,7 @@ Claude Code の `commands/` って、いつの間にか `skills/` に統合さ�
 
 5月から大きく変わった点を、先にまとめます。
 
-- **VS Code に「ハーネス」ができました。** エージェントを動かす実行環境を、**Local・Copilot・Claude・Codex** から選びます。読み込むファイルや使える機能は、ハーネスごとに違います（「The harness determines which instruction files it reads.」[Custom instructions - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）。
+- **VS Code に「ハーネス」ができました。** エージェントを動かす実行環境を、**Local・Copilot・Claude・Codex** から選びます。どの指示書（カスタム指示・スキル・エージェントの定義など、AI に読ませるために置いておくファイル）を読むかや、使える機能は、ハーネスごとに違います（「The harness determines which instruction files it reads.」[Custom instructions - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）。
   - **Local**：以前からのエージェントモード。**2027年2月に廃止予定**です（「The Local harness is deprecated and will be removed in February 2027.」[Custom agents - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/custom-agents)）。
   - **Copilot**：VS Code・GitHub Copilot アプリ・Copilot CLI が共有するハーネス。
   - **Claude**：VS Code に組み込まれた Claude Agent SDK で動くハーネス（「The Anthropic Claude Agent SDK is integrated into VS Code.」[Agent harnesses - VS Code Docs](https://code.visualstudio.com/docs/agents/run/agent-harnesses)）。`CLAUDE.md` と `.claude/skills/` を読みます。
@@ -156,7 +156,7 @@ GitHub Copilot のカスタマイズには「カスタム指示・プロンプ�
 このほかに、カスタムエージェントとフックがあります（この章の5・6）。
 
 :::note warn
-どのファイルが読み込まれるかは、VS Code で選んだハーネスによって変わります。たとえば、カスタム指示として Copilot ハーネスと Local ハーネスは `.github/copilot-instructions.md` か `AGENTS.md` を、Claude ハーネスは `CLAUDE.md` を読みます（[Custom instructions - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）。
+どの指示書を読むかは、VS Code で選んだハーネスによって変わります。たとえば、カスタム指示として Copilot ハーネスと Local ハーネスは `.github/copilot-instructions.md` か `AGENTS.md` を、Claude ハーネスは `CLAUDE.md` を読みます（[Custom instructions - VS Code Docs](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）。
 Copilot ハーネスでモデルに Claude を選んでも、Claude ハーネスには切り替わりません（「Choosing a Claude model in a Copilot session, for example, doesn't switch to the Claude harness.」同ページ）。
 :::
 
