@@ -18,6 +18,10 @@ agreed_posting_campaign_term: false
 
 モットーは「先人にならえ！」ということで。
 
+:::note info
+先人の記事に学びながら、私自身も AIエージェントの指示書・スキル・仕様書・連携・コンテキストについて記事を書いています。要点は「[【まとめ】AIエージェントに開発を任せるための7記事のエッセンス](https://qiita.com/gataca27/items/3a298cbb9290316d27e5)」にまとめました。
+:::
+
 # 環境構築
 
 まずはこの設定をしてから使っています。
@@ -119,6 +123,9 @@ agreed_posting_campaign_term: false
 
 - **[Claude Codeで開発を全自動化する - Orchestrator型Skillの設計と実践](https://dev.henry.jp/entry/claude-code-orchestrator)**  
   複数Skillを統合するOrchestrator型Skillで開発を全自動化する方法。
+
+- **[生成AIが書いたドキュメントを読みたくない](https://qiita.com/take-yoda/items/e5d9ce6618523af1ffc5)**  
+  AIが書くDesign docが読みにくい4つの癖（網羅と重要度を区別しない、結論が最後に来る、テンプレの見出しを律儀に埋める、自明な項目にも両論併記する）と、Skillで「何を書かないか」を指定して284行を41行に縮めた例。
 
 # Agent
 
@@ -227,6 +234,9 @@ agreed_posting_campaign_term: false
 
 - **[生成AIに"伝わる"設計書の書き方 ― 曖昧さを消す構造・単一ソース・用語定義](https://qiita.com/nogataka/items/704b21196b8af9296f43)**  
   AIが設計書を読み違える理由と、見出し・表での構造化、同じ事実を1か所に集約する単一ソース化、用語の定義の3つの対策。修正前後の例付き。
+
+- **[AIで仕様書を作成する方法：新規開発と既存システムの手順、精度を上げる執筆ルール](https://denno-sol.com/column/ai-specification-writing-rules/)**  
+  AIで仕様書を作る手順を、新規開発と既存システム（コード・DB定義・ログなどから起こす場合）に分けて解説。段階を混ぜない・コードを再掲しないなどの5つの執筆ルールと、AIが書いた仕様書に出やすい7種類の癖の直し方。
 
 ## バイブコーディング
 
