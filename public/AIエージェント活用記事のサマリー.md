@@ -7,11 +7,13 @@ tags:
   - GitHubCopilot
   - AgentSkills
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-06T00:30:24+09:00'
+id: 3a298cbb9290316d27e5
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 # 【まとめ】AIエージェントに開発を任せるための7記事のエッセンス：指示書・スキル・仕様書・連携・コンテキスト
