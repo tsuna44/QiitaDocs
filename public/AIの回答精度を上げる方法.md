@@ -7,11 +7,13 @@ tags:
   - TDD
   - USDM
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-06T15:27:19+09:00'
+id: 7fc33785d46e09529307
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 # 生成AIの回答精度を上げるには：AIの出来に頼らず、仕様・検証・レビューの仕組みで上げる
