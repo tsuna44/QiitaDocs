@@ -46,6 +46,7 @@ Claude Code のドキュメント（[Best practices for Claude Code](https://cod
 - **コードなら、テストを先に作ります（TDD）。** テストの削除や書き換えでごまかしていないかも確かめます。
 - **人が読む前に、別のコンテキストのAIにレビューさせます。** 同じ会話の中での見直しは効果が弱いです。
 - **同じ間違いが2回起きたら、原因を仕様書・ナレッジ・指示書・リンターに戻します。** 次回以降の精度が上がります。
+- **「分からない」と答えてよいと伝え、事実に出典を付けさせると、人が回答を判断しやすくなります。** ただし、正答率は上がりません。AIが付ける自信度の数値は、そのまま信じません。
 
 ## 1. 前提：AIは、自分の間違いに自分では気づきにくい
 
@@ -247,8 +248,6 @@ SPEC.md の受け入れ条件から、テストを書いて。実装はまだ書
   | 何度書いてもルールが守られない、例外を許さない | フック、リンター、テスト |
   | 作業の手順を間違えた | スクリプト、スキル |
 
-- 実装中やテスト中に**仕様の変更が決まったら**、コードと一緒に仕様書・設計書も直す
-
 ### プロンプト例
 
 ```text
@@ -257,32 +256,70 @@ SPEC.md の受け入れ条件から、テストを書いて。実装はまだ書
 直すのは私が承認してから。
 ```
 
-```text
-今回のコード変更で、SPEC.md と docs/design.md に書かれた内容と食い違う箇所を一覧にして。
-それぞれ、どちらに合わせるべきかの案も書いて。
-```
-
 ### 理由・補足
 
 - Böckeler は、同じ問題が何度も起きたらガイドとセンサーを改善し、再発しにくくすることを人の仕事としています。OpenAI の記事も、エージェントがつまずいたら「もっと頑張らせる」のではなく、足りないもの（ツール・ガードレール・ドキュメント）をリポジトリに戻す、と書いています。
 - Claude Code のドキュメントは、`CLAUDE.md` に書くものとして「すでに2回注意したこと」を挙げています。
-- 仕様書や設計書は、次の作業でAIが読む入力です。**コードと食い違った仕様書を読ませると、AIは古い前提で作業します。** OpenAI の記事では、コードと食い違った古いドキュメントを探して修正のプルリクエストを出すエージェント（doc-gardening）を定期的に動かしています。
+- 仕様書・設計書をAIへの入力にしている開発では、間違いだけでなく、**コードの変更も仕様書・設計書に戻します**。仕様書や設計書は、次の作業でAIが読む入力です。**コードと食い違った仕様書を読ませると、AIは古い前提で作業します。** 実装中やテスト中に仕様の変更が決まったら、コードと一緒に仕様書・設計書も直します。OpenAI の記事では、コードと食い違った古いドキュメントを探して修正のプルリクエストを出すエージェント（doc-gardening）を定期的に動かしています。
 - 仕様書を作業のたびに使い捨てにする方法（spec-first）と、コードと一緒に保守し続ける方法（spec-anchored）の区別があります（[Böckeler](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)、[Piskala, arXiv:2602.00180](https://arxiv.org/html/2602.00180v1)）。ただし、仕様書をどう保守し続けるかは、多くの場合決まっていないと、Böckeler も Vercel の記事も書いています。
+- 私は、人がコードを直したときに、その差分を仕様書・設計書へ反映するスキルを [XDDPツール](https://github.com/tsuna44/XddpSettings) で使っています。詳しくは、別の記事に書く予定です。
 
-私の経験では、この「下流から上流へのフィードバック」をスキルにしておくと、仕様書・設計書とコードが食い違わなくなり、とても強力でした。[XDDPツール](https://github.com/tsuna44/XddpSettings)では、人がコードを直接直したときに、`xddp-feedback` スキルが次の順に反映します。
+## 8. 人が判断しやすい形で回答させる
 
-```mermaid
-flowchart LR
-  C["コードの差分"] --> D["変更設計書を同期する"]
-  D --> E["仕様書に未反映の項目を抜き出す"]
-  E --> H{"人が確認する<br>（反映しない項目を除外）"}
-  H --> R["変更要求仕様書に反映する"]
-  R --> V["AIがレビューする"]
+1〜7章は、精度を上げる仕組みです。この章は、出てきた回答を**人が判断しやすくする**方法です。
+
+:::note warn
+この章の方法では、**正答率は上がりません。** AIの知識や推論の力は、指示では変わらないためです。変わるのは、答えた内容に含まれる誤りの量と、人がどこを確かめればよいかの分かりやすさです。
+:::
+
+### やること
+
+- 分からないときは「分からない」と答えてよいと、はっきり伝える
+- 根拠にする資料（コード、仕様書、文書）を先に渡し、その範囲で答えさせる
+- 事実には出典（ファイルと行、URL、引用）を付けさせ、推測とは分けて書かせる
+- 大事な回答は、新しいセッションで同じ質問を何回かして、答えがそろうかを見る
+- AIが付ける自信度の数値は、そのまま信じない
+
+### プロンプト例
+
+```text
+src/auth/ のトークン更新の仕組みを説明して。
+コードで確かめたことには、ファイルと行を付けて。
+確かめていないことは「推測：」と書いて、確かめる方法も書いて。
+分からないことは「分からない」と書いて。推測で埋めないで。
 ```
 
-詳しくは、別の記事に書く予定です。
+毎回守らせたいなら、`CLAUDE.md` に書きます。私は次のように書いています。
 
-## 8. よくある失敗
+```markdown
+- 推測ではなく、事実に基づいた分析・レポートをする
+- わからない時は推測ではなく、わからないと報告する
+- ファイルから得た事実を述べるときは、ファイルパスと行番号を示すこと。確認していない場合は「確認していません」と明示すること
+```
+
+### 理由・補足
+
+- **分からないと答えさせると、誤答は減ります。正答率はほぼ変わりません。** OpenAI の記事（[Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/)、2025年9月）は、正答数だけで採点する評価では「分かりません」より当て推量のほうが得点が上がるため、AIが推測で答えるようになる、と説明しています。記事が示す SimpleQA の結果は次のとおりです。
+
+  | | gpt-5-thinking-mini | OpenAI o4-mini |
+  |---|---|---|
+  | 答えなかった（保留） | 52% | 1% |
+  | 正答 | 22% | 24% |
+  | 誤答 | 26% | 75% |
+
+  正答率はほぼ同じですが、誤答率は3分の1ほどです。そのかわり、半分の質問には答えていません。
+- Anthropic のドキュメント（[Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)）も、「分からない」と認めることを明示的に許可すると、誤った情報を大きく減らせる（"can drastically reduce false information"）としています。主張ごとに引用と出典を付けさせ、裏付けの引用が見つからない主張は取り下げさせる方法も挙げています。ただし、これらの方法でもハルシネーションはなくならないので、重要な情報は確かめるよう書いています。
+- **根拠の資料を渡さずに「根拠を示して」と頼むと、逆効果になることがあります。** CIO 日本の記事（[LLMに「根拠」を求めるプロンプト設計](https://www.cio.com/article/4125280/)、2026年2月）は、入力に根拠がないのに根拠を求めると、AIは推測で空白を埋め、「誤った内容に説得力が付く」と指摘しています。
+- **自信度の数値は過大になりやすく、間違いの見分けにも使いにくいです。**
+  - Xiong らの論文（[Can LLMs Express Their Uncertainty?](https://arxiv.org/abs/2306.13063)、ICLR 2024）では、AIが言葉で答える自信度は、ほとんどが80〜100%で、5の倍数に偏っていました。GPT-4 でも、自信度で正しい回答と間違った回答を見分けられた度合い（AUROC）は平均62.7%で、論文はランダムな推測（50%）に近いと書いています。
+  - Sun らの論文（[Large Language Models are overconfident and amplify human bias](https://arxiv.org/abs/2505.02151)、2025年）では、調べた5つの LLM がすべて過信していて、自分の答えが正しい確率を20〜60%高く見積もっていました。さらに、LLM の回答を参考にした人は、正答率は上がったものの、**過信の度合いが2倍以上**になりました。AIの回答を人が判断するときに、とくに気をつけたい点です。
+  - 一方、Tian らの論文（[Just Ask for Calibration](https://arxiv.org/abs/2305.14975)、EMNLP 2023）は、RLHF で調整したモデルでは、言葉で答えさせた自信度のほうが、モデル内部の確率より実際の正答率に近いと報告しています。ただし、対象は短い事実の質問応答です。
+  - Zhao らの論文（[Wired for Overconfidence](https://arxiv.org/abs/2604.01457)、COLM 2026）は、モデルの内部を調べ、自信度を書き出す部分が、答えが正しいかどうかにほとんど反応せず、高い自信度に偏っていることを示しています。ただし、調べたのは 3B〜7B の小さなモデルです。
+  - Xiong らと Tian らが調べたのは、GPT-4 など2023年ごろのモデルです。今のモデルで同じ結果になるかは、確認できていません。
+- **同じ質問を何回かして答えがそろうかを見るほうが、間違いを見分けやすくなります。** Xiong らの論文では、複数の回答の一致度を使うと、自信度だけの場合より見分けの成績が上がりました（GSM8K、GPT-3.5 で AUROC 54.8% → 92.7%）。Anthropic のドキュメントも、同じプロンプトを何回か実行して比べ、食い違いをハルシネーションの兆候とみる方法（Best-of-N verification）を挙げています。
+- この章の方法は、AIの自己申告に頼ります。テストやビルドで確かめられるものは、4章・5章の検証で確かめます。
+
+## 9. よくある失敗
 
 | 失敗 | 対策 |
 |---|---|
@@ -292,6 +329,7 @@ flowchart LR
 | レビューの指摘を全部直させる | 観点をしぼり、正しさに影響する指摘だけを直させる（6章） |
 | 守られないルールに、「IMPORTANT」などの強調を重ねる | フックやリンターで判定する（4章） |
 | 同じ注意を、毎回会話でくり返す | 2回注意したら、原因に合った場所に書く（7章） |
+| AIが付けた自信度が高いので、正しいと判断する | 出典を確かめる。大事な回答は、同じ質問を何回かして答えがそろうかを見る（8章） |
 
 ## チェックリスト
 
@@ -305,6 +343,7 @@ flowchart LR
 - [ ] 別のコンテキストのAIに、仕様書と照らしてレビューさせたか
 - [ ] レビューの観点と、ループを止める条件を決めたか
 - [ ] 2回起きた間違いを、上流に戻したか
+- [ ] 回答の事実に出典が付いていて、推測と分けて書かれているか
 - [ ] 最後に人が確認して確定させたか
 
 ## GitHub Copilot の場合
@@ -322,6 +361,7 @@ flowchart LR
 - AIの回答は叩き台（下書き）です。最後に人が確定させます。
 - 精度は、仕様・機械による検査・別のコンテキストのレビューという、**AIの外からの信号**で上げます。
 - 同じ間違いが2回起きたら、原因を上流に戻し、次回から起きないようにします。
+- 「分からない」と答えさせ、事実に出典を付けさせると、人が判断しやすくなります。自信度の数値は、そのまま信じません。
 
 ## 参考資料
 
@@ -335,6 +375,14 @@ flowchart LR
 - [What is spec-driven development?](https://vercel.com/i/spec-driven-development)（Vercel）
 - Jie Huang et al., "Large Language Models Cannot Self-Correct Reasoning Yet", [arXiv:2310.01798](https://arxiv.org/abs/2310.01798), ICLR 2024
 - Deepak Babu Piskala, "Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants", [arXiv:2602.00180](https://arxiv.org/html/2602.00180v1)
+- [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)（Claude Docs）
+- [Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/)（OpenAI、2025-09-05）
+- Adam Tauman Kalai et al., "Why Language Models Hallucinate", [arXiv:2509.04664](https://arxiv.org/abs/2509.04664)
+- Miao Xiong et al., "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs", [arXiv:2306.13063](https://arxiv.org/abs/2306.13063), ICLR 2024
+- Katherine Tian et al., "Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback", [arXiv:2305.14975](https://arxiv.org/abs/2305.14975), EMNLP 2023
+- Fengfei Sun et al., "Large Language Models are overconfident and amplify human bias", [arXiv:2505.02151](https://arxiv.org/abs/2505.02151)
+- Tianyi Zhao et al., "Wired for Overconfidence: A Mechanistic Perspective on Inflated Verbalized Confidence in LLMs", [arXiv:2604.01457](https://arxiv.org/abs/2604.01457), COLM 2026
+- 石井大智, [LLMに「根拠」を求めるプロンプト設計：正確性を上げる現実的アプローチ](https://www.cio.com/article/4125280/)（CIO 日本、2026-02-10）
 
 ### 関連記事
 
