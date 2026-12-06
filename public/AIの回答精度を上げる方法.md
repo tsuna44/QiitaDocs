@@ -33,7 +33,7 @@ Claude Code のドキュメントは、後者の原因を次のように説明�
 確かめる手段がなければ、AIは「終わったように見える」ことしか判断の材料にできず、確かめるのは人になります。
 ドキュメントはこれを "that makes you the test suite"（あなたがテストスイートになる）と書いています。
 
-この記事では、公式ドキュメントや記事・論文で推奨されている方法を、**精度を上げる仕組み**として整理し、プロンプト例を添えます。Claude Code を中心に説明し、GitHub Copilot は最後に補足します。
+**どちらも、回答の精度の問題です。** この記事では、公式ドキュメントや記事・論文で推奨されている方法を、**精度を上げる仕組み**として整理し、プロンプト例を添えます。Claude Code を中心に説明し、GitHub Copilot は最後に補足します。
 
 :::note warn
 精度を上げても、**AIの回答は叩き台（下書き）です。** 確定させるのは人です。
@@ -62,20 +62,6 @@ AIが直せる間違いを先に直させ、人の判断が必要なところに
   次回以降の精度が上がります。
 - **「分からない」と答えてよいと伝え、事実に出典を付けさせると、人が回答を判断しやすくなります。**
   ただし、正答率を上げる方法ではありません。AIが付ける自信度の数値は、そのまま信じません。
-
-## この記事で使う用語
-
-| 用語 | 意味 |
-|---|---|
-| コンテキスト | AIが作業中に読んでいる情報の全体。会話の履歴や、読んだファイルなど |
-| セッション | AIとの1つの会話。新しいセッションには、前の会話の内容は引き継がれない |
-| サブエージェント | 作業の一部を、別のコンテキストで動くAIに任せる仕組み。元の会話は見えない |
-| `CLAUDE.md` | Claude Code が毎回読み込む指示書。プロジェクトのルールや、テストの実行コマンドなどを書く |
-| フック | 決まったタイミング（例：AIが作業を終えようとしたとき）に、スクリプトを自動で実行する仕組み |
-| スキル | 作業の手順や知識をファイルにまとめておき、必要なときにAIに読み込ませる仕組み |
-| リンター | コードの書き方の問題を、自動で見つけるツール |
-| 受け入れ条件 | 「これを満たせば完成」とする条件。仕様書に書く |
-| ハルシネーション | AIが、事実と違う内容をもっともらしく答えること |
 
 ## 1. 前提：AIは、自分の間違いに自分では気づきにくい
 
@@ -488,16 +474,11 @@ src/auth/ のトークン更新の仕組みを説明して。
 
 ### 補足
 
-- **分からないときに答えを控えるAIは、誤答が少なくなります。** OpenAI の記事は、正答数だけで採点する評価では「分かりません」より当て推量のほうが得点が上がるため、AIが推測で答えるようになる、と説明しています。
+- OpenAI の記事は、正答数だけで採点する評価では「分かりません」より当て推量のほうが得点が上がるため、AIが推測で答えるようになる、と説明しています。「分からない」と答えてよいと伝えるのは、このためです。
 - Anthropic のドキュメントも、「分からない」と認めることを明示的に許可すると、誤った情報を大きく減らせる（"can drastically reduce false information"）としています。<br>主張ごとに引用と出典を付けさせ、裏付けの引用が見つからない主張は取り下げさせる方法も挙げています。<br>ただし、これらの方法でもハルシネーションはなくならないので、重要な情報は確かめるよう書いています。
 - **根拠の資料を渡さずに「根拠を示して」と頼むと、逆効果になることがあります。**<br>CIO 日本の記事は、入力に根拠がないのに根拠を求めると、AIは推測で空白を埋め、「誤った内容に説得力が付く」と指摘しています。
-- **自信度の数値は過大になりやすく、間違いの見分けにも使いにくいです。**
-  - Xiong らの論文では、AIが言葉で答える自信度は、ほとんどが80〜100%で、5の倍数に偏っていました。GPT-4 でも、自信度で正しい回答と間違った回答を見分けられた度合い（AUROC）は平均62.7%で、論文はランダムな推測（50%）に近いと書いています。
-  - Sun らの論文では、調べた5つの LLM がすべて過信していて、自分の答えが正しい確率を20〜60%高く見積もっていました。さらに、LLM の回答を参考にした人は、正答率は上がったものの、**過信の度合いが2倍以上**になりました。AIの回答を人が判断するときに、とくに気をつけたい点です。
-  - 一方、Tian らの論文は、RLHF（人の評価をもとにした追加の学習）で調整したモデルでは、言葉で答えさせた自信度のほうが、モデル内部の確率より実際の正答率に近いと報告しています。<br>ただし、対象は短い事実の質問応答です。
-  - Zhao らの論文は、モデルが間違えた答えにも高い自信度を付けることを確かめたうえでモデルの内部を調べ、自信度を押し上げる部分が、中〜後半の層に集まっていることを示しています。<br>ただし、調べたのは 3B〜7B の小さなモデルです。
-  - Xiong らと Tian らが調べたのは、GPT-4 など2023年ごろのモデルです。<br>今のモデルで同じ結果になるかは、確認できていません。
-- **同じ質問を何回かして答えがそろうかを見るほうが、間違いを見分けやすくなります。** Xiong らの論文では、複数の回答の一致度を使うと、自信度だけの場合より見分けの成績が上がりました（GSM8K、GPT-3.5 で AUROC 54.8% → 92.7%）。<br>Anthropic のドキュメントも、同じプロンプトを何回か実行して比べ、食い違いがあればハルシネーションを疑う方法（Best-of-N verification）を挙げています。
+- **自信度の数値は過大になりやすく、間違いの見分けにも使いにくいです。**<br>Xiong らの論文では、AIが答える自信度はほとんどが80〜100%で、GPT-4 でも正しい回答と間違った回答をほとんど見分けられませんでした。<br>Sun らの論文では、LLM の回答を参考にした人の過信の度合いが2倍以上になりました。
+- **同じ質問を何回かして答えがそろうかを見るほうが、間違いを見分けやすくなります。** Xiong らの論文では、複数の回答の一致度を使うと、自信度だけの場合より見分けの成績が上がりました（GSM8K、GPT-3.5 で 54.8% → 92.7%。50%はでたらめに見分けた場合と同じ）。<br>Anthropic のドキュメントも、同じプロンプトを何回か実行して比べ、食い違いがあればハルシネーションを疑う方法（Best-of-N verification）を挙げています。
 - この章の方法は、AIの自己申告に頼ります。テストやビルドで確かめられるものは、4章・5章の検証で確かめます。
 
 ### 出典
@@ -507,8 +488,6 @@ src/auth/ のトークン更新の仕組みを説明して。
 - 石井大智, [LLMに「根拠」を求めるプロンプト設計：正確性を上げる現実的アプローチ](https://www.cio.com/article/4125280/)（CIO 日本、2026-02-10）
 - Miao Xiong et al., "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs", [arXiv:2306.13063](https://arxiv.org/abs/2306.13063), ICLR 2024
 - Fengfei Sun et al., "Large Language Models are overconfident and amplify human bias", [arXiv:2505.02151](https://arxiv.org/abs/2505.02151)
-- Katherine Tian et al., "Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback", [arXiv:2305.14975](https://arxiv.org/abs/2305.14975), EMNLP 2023
-- Tianyi Zhao et al., "Wired for Overconfidence: A Mechanistic Perspective on Inflated Verbalized Confidence in LLMs", [arXiv:2604.01457](https://arxiv.org/abs/2604.01457), COLM 2026
 
 ## 9. よくある失敗
 
@@ -576,9 +555,7 @@ AIに作業を任せるときに、やり忘れがないかを確かめるため
 - [Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/)（OpenAI、2025-09-05）
 - Adam Tauman Kalai et al., "Why Language Models Hallucinate", [arXiv:2509.04664](https://arxiv.org/abs/2509.04664)
 - Miao Xiong et al., "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs", [arXiv:2306.13063](https://arxiv.org/abs/2306.13063), ICLR 2024
-- Katherine Tian et al., "Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback", [arXiv:2305.14975](https://arxiv.org/abs/2305.14975), EMNLP 2023
 - Fengfei Sun et al., "Large Language Models are overconfident and amplify human bias", [arXiv:2505.02151](https://arxiv.org/abs/2505.02151)
-- Tianyi Zhao et al., "Wired for Overconfidence: A Mechanistic Perspective on Inflated Verbalized Confidence in LLMs", [arXiv:2604.01457](https://arxiv.org/abs/2604.01457), COLM 2026
 - 石井大智, [LLMに「根拠」を求めるプロンプト設計：正確性を上げる現実的アプローチ](https://www.cio.com/article/4125280/)（CIO 日本、2026-02-10）
 
 ### 関連記事
