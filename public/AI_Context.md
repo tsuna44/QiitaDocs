@@ -31,13 +31,13 @@ Claude Code のドキュメントは、長いセッションで使用量が増�
 この記事では、次の6つを順に説明します。
 
 1. 1回目のプロンプトで積み上がるコンテキスト
-2. 2回目以降に積み上がるコンテキスト（キャッシュが有効な間のコスト）
-3. 2回目以降に積み上がるコンテキスト（キャッシュの期限が切れた後のコスト）
+2. 2回目以降：キャッシュが有効な間のコスト
+3. 2回目以降：キャッシュの期限が切れた後のコスト
 4. コンテキスト汚染を防ぐ方法
 5. Lost in the Middle の回避方法
 6. 中断耐性の強化
 
-Claude Code を中心に説明し、各節の最後に「GitHub Copilot ではどうか」を補足します。
+Claude Code を中心に説明し、2〜4節と6節の最後に「GitHub Copilot では」として補足します。
 
 > **前提**
 > - 価格は 2026年11月時点の Claude Opus 5.5 の API 定価で試算します。最新の価格は [Anthropic の料金ページ](https://platform.claude.com/docs/en/about-claude/pricing) で確認してください。
@@ -207,8 +207,6 @@ Opus 5.5 などのモデルは、回答の前に**思考（thinking）**を生�
 └────────────────────────────────────────────┘
 ```
 
-前回と同じ部分は**キャッシュ読み込み**（Opus 5.5 では0.05倍）、新しく増えた部分だけが**キャッシュ書き込み**（1.25倍）になります。
-
 ### 図の「応答」には思考も含まれる
 
 図の「応答1」「応答2」には**思考も含まれます**。そのため、思考は2回課金されます。
@@ -280,7 +278,7 @@ API キーでも、`promptCacheTtl` の設定か `CLAUDE_CODE_PROMPT_CACHE_TTL` 
 Claude Code のドキュメントには、次のような操作が挙げられています（主なもの）。
 
 - モデルの切り替え（`/model`）。キャッシュはモデルごとに別です
-- effort の変更（Opus 5.5 など一部のモデルでは、API キーやサブスクリプションならキャッシュが保たれます）
+- effort の変更（モデルと契約の種類によっては保たれます。4節）
 - fast mode の切り替え
 - MCP サーバーの接続・削除（ツール定義を最初に全部読み込む設定のとき）
 - MCP サーバーを含むプラグインの有効化・無効化（MCP サーバーの接続・削除と同じ条件）
@@ -351,7 +349,7 @@ TTL を過ぎてから次のプロンプトを送ると、キャッシュに読�
 
 - 会議や昼休みで席を外した後の最初の1回
 - `/resume` で古いセッションに戻ったとき
-- 期限切れの状態で `/compact` するとき。要約のためのリクエストが、要約する履歴をキャッシュなしで読みます。「This is why `/compact` costs the most when you resume an old session.」（[How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching.md)）
+- 期限切れの状態で `/compact` するとき（4節の「`/compact` の注意点」）
 
 ### 対策
 
@@ -391,7 +389,7 @@ TTL を過ぎてから次のプロンプトを送ると、キャッシュに読�
 
 | 原因 | 何が起きるか |
 |---|---|
-| 前の作業の履歴が残っている | 無関係な内容が、以降のすべてのリクエストで送られる。「Stale context wastes tokens on every subsequent message.」（[Manage costs effectively](https://code.claude.com/docs/en/costs)） |
+| 前の作業の履歴が残っている | 無関係な内容が、以降のすべてのリクエストで送られる |
 | 失敗した試行が残っている | 捨てたはずのコードや方針も、履歴として送られ続ける |
 | 巨大なログやファイルを貼った | 一度入ると、以降のすべてのリクエストで送られる |
 | CLAUDE.md が長い | 常に読み込まれる。「Longer files consume more context and reduce adherence.」（[How Claude remembers your project](https://code.claude.com/docs/en/memory)） |
@@ -547,7 +545,7 @@ Claude Code はセッション開始時に CLAUDE.md を読み込んで保持し
 ### GitHub Copilot では
 
 - VS Code でも、会話がコンテキストの上限に近づくと古い部分が自動で要約されます。`/compact` で手動でも実行できます（[VS Code Docs：コンテキストの概念](https://code.visualstudio.com/docs/copilot/concepts/context)）。
-- 無関係な作業は、新しいセッションで始めることが勧められています（"Start a new session for an unrelated task or a different project."、[VS Code Docs：コンテキストの概念](https://code.visualstudio.com/docs/copilot/concepts/context)）。新しいセッションにしても、カスタム指示や永続メモリは消えません。
+- 無関係な作業は、新しいセッションで始めることが勧められています（"Start a new session for an unrelated task or a different project."、同ページ）。新しいセッションにしても、カスタム指示や永続メモリは消えません。
 - `#codebase` は、ワークスペースを検索するだけで、コードベース全体をコンテキストに入れるわけではありません（[VS Code Docs：チャットのコンテキスト](https://code.visualstudio.com/docs/copilot/chat/copilot-chat-context)）。必要なファイルは `#` で始まるメンションで明示的に追加できます（同ページ）。
 - `copilot-instructions.md` は毎回読み込まれるので、短く具体的にします。サブエージェントは安いモデルで動かし、必要なツールセットだけを有効にします（[Optimizing your AI usage to maximize efficiency and reduce cost](https://docs.github.com/en/copilot/tutorials/optimize-ai-usage)）。
 - reasoning（思考）のレベルは、ふだんは標準にしておき、難しい作業のときだけ上げることが勧められています。設定はセッションを始める前に決め、途中で変えないようにします（同ページ）。
@@ -592,7 +590,7 @@ Claude Code のコンテキストは、1節の順番（システムプロンプ�
 | 作業ごとの重要な制約は末尾で言い直す | 「（前提：既存の API の形は変えない）」のように、プロンプトの最後に付け直す |
 | コンテキストを短く保つ | 4節の対策（`/clear`、サブエージェント、出力の絞り込み）で、中ほどにたまる量そのものを減らす |
 | 要件や方針はファイルに書き、必要なときに読ませる | `plan.md` に書いておき、「plan.md の方針に沿って」と指示する。読み込んだ直後は末尾に来る |
-| コンパクション時に残すものを指定する | `/compact Focus on code samples and API usage` のように、要約で残す内容を指示する。CLAUDE.md に `# Compact instructions` の節を書いておくこともできる（[Manage costs effectively](https://code.claude.com/docs/en/costs)） |
+| コンパクション時に残すものを指定する | `/compact` の引数か、CLAUDE.md の「Compact Instructions」の節で指示する（4節の「`/compact` の注意点」） |
 
 ---
 
