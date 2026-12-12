@@ -7,7 +7,7 @@ tags:
   - GitHubCopilot
   - AgentSkills
 private: false
-updated_at: '2026-12-06T00:39:59+09:00'
+updated_at: '2026-12-12T16:09:12+09:00'
 id: aab5bcd6a413c9e3fd89
 organization_url_name: null
 slide: false
