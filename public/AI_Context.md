@@ -19,7 +19,8 @@ agreed_posting_campaign_term: false
 # 生成AIのコンテキストとトークンコストの仕組み
 
 :::note info
-この記事を含む7本の記事の要点を、1ページにまとめました。全体をつかみたいときは「[【まとめ】AIエージェントに開発を任せるための7記事のエッセンス](https://qiita.com/gataca27/items/3a298cbb9290316d27e5)」をご覧ください。
+この記事を含む7本の記事の要点を、1ページにまとめました。
+全体をつかみたいときは「[【まとめ】AIエージェントに開発を任せるための7記事のエッセンス](https://qiita.com/gataca27/items/3a298cbb9290316d27e5)」をご覧ください。
 :::
 
 ## はじめに
@@ -490,7 +491,8 @@ Gema ら "Inverse Scaling in Test-Time Compute"（[arXiv:2507.14417](https://arx
 
 **1. 要約なので、細部が落ちる。残るのは「作業として重要なもの」とは限らない**
 
-要約に残らなかった情報は、モデルからは見えなくなります。何も指定しなければ、残るのは**自動の要約が重要だと推測したもの**です（"The summary keeps what you choose instead of what the automatic pass guesses is important."、[Explore the context window](https://code.claude.com/docs/en/context-window) の "When your context fills up"）。
+要約に残らなかった情報は、モデルからは見えなくなります。
+何も指定しなければ、残るのは**自動の要約が重要だと推測したもの**です（"The summary keeps what you choose instead of what the automatic pass guesses is important."、[Explore the context window](https://code.claude.com/docs/en/context-window) の "When your context fills up"）。
 何が落ちやすいかについては、次の記述があります。
 
 - 要約には「あなたの依頼と、重要なコード片は残るが、会話の初めに伝えた細かい指示は失われることがある（The summary keeps your requests and key code snippets, but detailed instructions from early in the conversation may be lost.）」とされています（[How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works)）。
@@ -509,8 +511,8 @@ Gema ら "Inverse Scaling in Test-Time Compute"（[arXiv:2507.14417](https://arx
 
 **対処**
 
-- 残してほしい内容は指示できます。たとえば `/compact focus on the auth bug fix` のように書くか、CLAUDE.md に「Compact Instructions」の節を書いておきます（[Explore the context window](https://code.claude.com/docs/en/context-window)、[How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works)、[Manage costs effectively](https://code.claude.com/docs/en/costs)）。
-- ずっと守ってほしいルールは、会話ではなく CLAUDE.md に書きます。「Put persistent rules in CLAUDE.md rather than relying on conversation history.」（[How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works)）
+- 残してほしい内容は指示できます。<br>たとえば `/compact focus on the auth bug fix` のように書くか、CLAUDE.md に「Compact Instructions」の節を書いておきます（[Explore the context window](https://code.claude.com/docs/en/context-window)、[How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works)、[Manage costs effectively](https://code.claude.com/docs/en/costs)）。
+- ずっと守ってほしいルールは、会話ではなく CLAUDE.md に書きます。<br>「Put persistent rules in CLAUDE.md rather than relying on conversation history.」（[How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works)）
 - 要件・決めたこと・次にやることをファイル（`plan.md`・`progress.md`）に書いておけば、要約の影響を受けません（6節）。
 
 **2. `/compact` 自体が大きなリクエストになる**
