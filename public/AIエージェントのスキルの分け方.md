@@ -30,7 +30,7 @@ agreed_posting_campaign_term: false
 
 この記事では、スキルの分け方（粒度）を2つのパターンで整理し、どちらを土台にして、もう一方をいつ使うかを説明します。
 
-この記事は「[開発手順や仕様をAIに渡す方法：決まった処理はスクリプト、手順はスキル、事実はナレッジ、何を作るかは仕様書](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)」（以下、前の記事）の続きです。
+この記事は「[開発手順や仕様をAIに渡す方法：決まった処理はスクリプト、手順はスキル、事実はナレッジ、何を作るかは仕様](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)」（以下、前の記事）の続きです。
 スキル・ナレッジ・仕様書の違いや、指示書の書き方は前の記事で説明しています。
 
 ### 想定読者
@@ -351,6 +351,6 @@ Andrew Hunt・David Thomas『達人プログラマー』の **DRY 原則** も�
 
 ### 関連記事
 
-- [開発手順や仕様をAIに渡す方法：決まった処理はスクリプト、手順はスキル、事実はナレッジ、何を作るかは仕様書](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)
+- [開発手順や仕様をAIに渡す方法：決まった処理はスクリプト、手順はスキル、事実はナレッジ、何を作るかは仕様](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)
 - [GitHub Copilot と Claude Code のプロンプト・スキル・エージェント機能の比較](https://qiita.com/gataca27/items/c320df90b4cf655ce3f6)
 - [GitHub Copilot の「AIへの指示書」まとめ](https://qiita.com/gataca27/items/aa0b87bdf13e2219d6c1)

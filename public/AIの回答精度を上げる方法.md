@@ -572,7 +572,7 @@ AIに作業を任せるときに、やり忘れがないかを確かめるため
 
 ### 関連記事
 
-- [開発手順や仕様をAIに渡す方法：決まった処理はスクリプト、手順はスキル、事実はナレッジ、何を作るかは仕様書](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)
+- [開発手順や仕様をAIに渡す方法：決まった処理はスクリプト、手順はスキル、事実はナレッジ、何を作るかは仕様](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)
 - [AIと仕様を決め、AIに仕様を伝えるならUSDM](https://qiita.com/gataca27/items/4eb7aff7ee2bf11bce1d)
 - [Claude Code のスキルとサブエージェントをどうつなぐか：Coordinator・Sequential・Gate・Parallel の4パターン](https://qiita.com/gataca27/items/0f848fe6916eae5e7628)
 - [生成AIのコンテキストとトークンコストの仕組み](https://qiita.com/gataca27/items/0524aa71df7c9a62a2ea)

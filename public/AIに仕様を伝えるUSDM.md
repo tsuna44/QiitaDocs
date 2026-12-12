@@ -25,7 +25,7 @@ agreed_posting_campaign_term: false
 ## はじめに
 
 AI で開発するとき、結果の良し悪しを一番左右するのは**仕様書**です。
-前の記事「[開発手順や仕様をAIに渡す方法](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)」では、スキルやナレッジを整えても「何を作るか」は仕様書で決まる、と書きました。
+前の記事「[開発手順や仕様をAIに渡す方法](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)」では、スキルやナレッジを整えても「何を作るか」は仕様で決まる、と書きました。
 
 では、その仕様書はどう書けばよいのでしょうか。
 また、仕様そのものを決める作業にも、AI の力を借りられないでしょうか。
@@ -714,6 +714,6 @@ USDM は、その「考える」作業を AI と一緒に進め、決めた内�
 
 **関連記事**
 
-- [開発手順や仕様をAIに渡す方法：決まった処理はスクリプト、手順はスキル、事実はナレッジ、何を作るかは仕様書](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)
+- [開発手順や仕様をAIに渡す方法：決まった処理はスクリプト、手順はスキル、事実はナレッジ、何を作るかは仕様](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)
 - [AIエージェントのスキルはどう分ける？工程ごとの汎用スキルと、作業ごとの定型スキル](https://qiita.com/gataca27/items/aab5bcd6a413c9e3fd89)
 - [「さくらのAI Engine」を使ってClaude Code の XDDP 支援 Agents と Skills の開発を継続してみた](https://qiita.com/gataca27/items/edf98c59a351de5e167c)
