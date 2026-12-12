@@ -167,7 +167,7 @@ SPEC.md はまだ直さないで。
 **私の実践：変更の大きさで仕様の書き方を変える**
 私は、大きな変更では USDM（要求と、その理由から仕様を導く書き方）で仕様を書き、軽い修正では Markdown に簡単に書いて、AIに渡しています。
 USDM で理由まで書いた仕様を渡すと、仕様に書いていないケースでも、AIが意図に沿って判断しやすいと感じています。
-USDM の書き方は「[AIと仕様を決め、AIに仕様を伝えるならUSDM](https://qiita.com/gataca27/items/4eb7aff7ee2bf11bce1d)」で説明しています。
+USDM の書き方は「[AIに仕様を伝える方法：Markdownで書く仕様駆動開発と、要求・理由・仕様を分けるUSDM](https://qiita.com/gataca27/items/4eb7aff7ee2bf11bce1d)」で説明しています。
 :::
 
 ### 出典
@@ -573,6 +573,6 @@ AIに作業を任せるときに、やり忘れがないかを確かめるため
 ### 関連記事
 
 - [開発手順や仕様をAIに渡す方法：決まった処理はスクリプト、手順はスキル、事実はナレッジ、何を作るかは仕様](https://qiita.com/gataca27/items/87d54f106112d3a4a7d6)
-- [AIと仕様を決め、AIに仕様を伝えるならUSDM](https://qiita.com/gataca27/items/4eb7aff7ee2bf11bce1d)
+- [AIに仕様を伝える方法：Markdownで書く仕様駆動開発と、要求・理由・仕様を分けるUSDM](https://qiita.com/gataca27/items/4eb7aff7ee2bf11bce1d)
 - [Claude Code のスキルとサブエージェントをどうつなぐか：Coordinator・Sequential・Gate・Parallel の4パターン](https://qiita.com/gataca27/items/0f848fe6916eae5e7628)
 - [生成AIのコンテキストとトークンコストの仕組み](https://qiita.com/gataca27/items/0524aa71df7c9a62a2ea)
