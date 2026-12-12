@@ -40,8 +40,8 @@ agreed_posting_campaign_term: false
 :::note info
 この記事で扱う範囲の外ですが、ほかにも次のような問題が報告されています。
 
-- AIが書いたコードに脆弱性が入る。Veracode の調査では、100以上の LLM に80の課題を解かせ、45%のケースで OWASP Top 10 の脆弱性が入った（[Veracode](https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/)）
-- コードの重複が増え、保守しにくくなる。GitClear の分析では、2023年から既存コードのリファクタリングが74%減り、重複は過去最多になった（[GitClear](https://gitclear.com/the_ai_code_quality_maintainability_gap)）
+- AIが書いたコードに脆弱性が入る。<br>Veracode の調査では、100以上の LLM に80の課題を解かせ、45%のケースで OWASP Top 10 の脆弱性が入った（[Veracode](https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/)）
+- コードの重複が増え、保守しにくくなる。<br>GitClear の分析では、2023年から既存コードのリファクタリングが74%減り、重複は過去最多になった（[GitClear](https://gitclear.com/the_ai_code_quality_maintainability_gap)）
 :::
 
 そこで「手順書や仕様書をAIに読ませればいい」と考えます。
@@ -93,7 +93,8 @@ agreed_posting_campaign_term: false
   - **汎用工程スキル ＋ 機能ごとの仕様（入力）**：どの開発にも使う
 
   この記事のおすすめは、**汎用工程スキルを土台にし、定型作業スキルは条件を満たす作業だけに絞る**やり方です。
-- スキルで防げるのは**作り方のぶれ**だけです。
+- スキルで防げるのは**作り方
+- のぶれ**だけです。
   **何を作るか**は、人が渡す仕様で決まります。どちらのパターンでも、仕様がダメなら結果もダメです。
   **通常の開発と同じく、仕様を検討して決めることが大前提**です。仕様が固まっていなければ、AIに質問させて仕様書を作るところから始めます。
 - 人向けの手順書は、AIにとって次の状態です。
@@ -122,10 +123,7 @@ AIエージェントが作業で使う情報は、大きく2つです。
 
 ここが一番大事なポイントです。
 
-Anthropic は記事「Effective context engineering for AI agents」で、次のように述べています。
-
-> as the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases.
-> （コンテキストのトークン数が増えるほど、そこから情報を正確に思い出す能力は低下する）
+Anthropic は記事「[Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)」で、**コンテキストのトークン数が増えるほど、そこから情報を正確に思い出す能力は低下する**と述べています。
 
 この現象は **context rot** と呼ばれています。
 同じ記事では、目標を「望む結果を得られる可能性を最大にする、*最小の*、情報価値の高いトークンの集まりを見つけること」としています。
@@ -189,47 +187,29 @@ Anthropic の公式ガイド（[Prompting best practices](https://platform.claud
 
 **① 書いたとおりに受け取る。書いていないことは補わない**
 
-> Claude Sonnet 5 interprets prompts literally and explicitly, particularly at lower effort levels. It does not silently generalize an instruction from one item to another, and it does not infer requests you didn't make.
->
-> （Claude Sonnet 5 は、プロンプトを文字どおり、明示されたとおりに解釈します。effort が低いときは特にそうです。ある項目への指示を、黙ってほかの項目に広げることはせず、頼まれていないことを推し量ることもしません。）
->
-> — [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5)
+Claude Sonnet 5 は、プロンプトを文字どおりに解釈します（effort が低いときは特にそう）。ある項目への指示を黙ってほかの項目に広げることはせず、頼まれていないことを推し量ることもしません（[Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5)）。
 
 「察してくれる」ことを前提にせず、**どこまでに適用するか（範囲）をはっきり書きます**。
 たとえば「このファイルの命名を直して」と書くと、同じ問題がほかのファイルにあっても直さないことがあります。全体に適用したいなら、そう書きます。
 
 **② 強い言い方は、過剰に反応させることがある**
 
-> Where you might have said "CRITICAL: You MUST use this tool when...," you can use more normal prompting such as "Use this tool when..." instead.
->
-> （以前なら「CRITICAL: You MUST use this tool when...」と書いていたところは、「Use this tool when...」のような普通の書き方で足ります。）
->
-> — [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
-
-ガイドは、以前のモデル向けに入れた強い言い方が、今のモデルでは過剰な反応につながると説明しています（「The fix is to soften any aggressive language.」）。
-ただし、この説明は Claude Opus 4.5・4.6 についての項に書かれたものです。ガイド自身も「Treat a technique that names a model as measured on that model.」（モデル名の付いたテクニックは、そのモデルで測ったものとして扱う）としています。使っているモデルで試して確かめてください。
+ガイドによると、以前なら「CRITICAL: You MUST use this tool when...」と書いていたところは、「Use this tool when...」のような普通の書き方で足ります。
+ガイドは、以前のモデル向けに入れた強い言い方が、今のモデルでは過剰な反応につながると説明しています。
+ただし、この説明は Claude Opus 4.5・4.6 についての項に書かれたものです。ガイド自身も、モデル名の付いたテクニックは、そのモデルで測ったものとして扱うよう書いています。使っているモデルで試して確かめてください。
 
 **③ 指示にも理由を添える**
 
-> Providing context or motivation behind your instructions, such as explaining to Claude why such behavior is important, can give Claude more information about your goals and help it deliver more targeted responses.
->
-> （指示の背景や動機、たとえばその振る舞いがなぜ大事かを説明すると、Claude は目的をよりよく理解し、より的確に応えられます。）
->
-> — [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
-
-ガイドの例では、「NEVER use ellipses」とだけ書くより、「読み上げエンジンが発音できないので、省略記号は使わない」と理由を書く方がよい、としています。理由があれば、書かれていない似た場面にも応用できるからです（「Claude can generalize from the explanation.」）。
+ガイドによると、指示の背景や動機、たとえばその振る舞いがなぜ大事かを説明すると、Claude は目的をよりよく理解し、より的確に応えられます。
+ガイドの例では、「NEVER use ellipses」とだけ書くより、「読み上げエンジンが発音できないので、省略記号は使わない」と理由を書く方がよい、としています。理由があれば、書かれていない似た場面にも応用できるからです。
 5章 Step 4 のナレッジの書き方で「理由も書く」としているのと同じ考え方を、スキルや常時読み込みの指示書にも使います。
 
-また、「〜しない」と禁止だけを書くより、**代わりに何をするか**を書くよう勧められています（「Tell Claude what to do instead of what not to do」）。
+また、「〜しない」と禁止だけを書くより、**代わりに何をするか**を書くよう勧められています。
 
 **④ 「ステップバイステップで考えて」は、多くの場合いらない**
 
-Claude の最新モデル（Fable 5.x、Opus 5.5 など）は、答える前に考える処理（thinking）が常に動いています（「thinking is always on and adaptive thinking is the only mode」[Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)）。
-考えが浅いと感じたときは、プロンプトで工夫するより、**effort（推論の深さ）の設定を上げる**よう勧められています。
-
-> If you observe shallow reasoning on complex problems, raise effort to `high` or `xhigh` rather than prompting around it.
->
-> — [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5)
+Claude の最新モデル（Fable 5.x、Opus 5.5 など）は、答える前に考える処理（thinking）が常に動いています。
+考えが浅いと感じたときは、プロンプトで工夫するより、**effort（推論の深さ）の設定を `high` か `xhigh` に上げる**よう勧められています（[Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5)）。
 
 OpenAI も、推論モデルについて「"think step by step" は性能を上げないことがあり、妨げることもある」と書いています（[Reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices)）。
 
@@ -355,7 +335,7 @@ Claude Code のメモリ機能のドキュメントでも、「検証できる�
 | 2 | 決まった処理が中心だが、どの処理をいつ実行するか、結果を見てどう直すかに、AIの判断が要る | **スクリプト ＋ 短いスキル**<br>決まった処理はスクリプトにし、スキルには実行する順番と判断の基準だけを書く |
 | 3 | 判断や確認が中心で、スクリプトにできない<br>（仕様の確認、設計、レビューの観点） | **スキル** |
 
-Claude Code のベストプラクティスにも、"If something has to happen every time, make it a hook, a deny rule, or a managed setting."（毎回必ず起きてほしいことは、フック・拒否ルール・管理設定にする）とあります（出典：[Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)）。
+Claude Code のベストプラクティスにも、毎回必ず起きてほしいことは、フック・拒否ルール・管理設定にする、とあります（出典：[Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)）。
 
 #### ルールと事実の置き場所
 
@@ -371,11 +351,7 @@ Claude Code のベストプラクティスにも、"If something has to happen e
 スキルには手順だけを書き、手順の中で必要な事実はナレッジへのリンクで渡します。
 
 ただし、**リンクを書いただけでは、AIが中身を読むとは限りません**。
-VS Code のドキュメントにも次のようにあります。
-
-> A link doesn't guarantee that the document's contents reach the model.
-> （リンクは、ドキュメントの中身がモデルに届くことを保証しない）
-> （[Use custom instructions in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）
+VS Code のドキュメントにも、リンクはドキュメントの中身がモデルに届くことを保証しない、とあります（[Use custom instructions in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）。
 
 そのため、リンクには次の2つのルールを設けます。
 
@@ -474,10 +450,7 @@ flowchart LR
 
 #### 仕様が固まっていない：AIに質問させて、仕様書を書かせる
 
-Claude Code のベストプラクティスでは、何を作りたいかがはっきりしないときに、AIにインタビューさせる方法が紹介されています（出典：[Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)）。
-
-> When you don't know exactly what you want yet, you don't have to work it all out before you prompt. Ask Claude to interview you instead
-> （何を作りたいかがまだはっきりしないときは、プロンプトの前に全部を詰める必要はない。代わりに Claude にインタビューさせる）
+Claude Code のベストプラクティスでは、何を作りたいかがはっきりしないときは、プロンプトの前に全部を詰めず、AIにインタビューさせる方法が紹介されています（出典：[Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)）。
 
 プロンプトの例は "Interview me until you could write the spec, then write it to SPEC.md."（仕様書を書けるようになるまで私にインタビューして、SPEC.md に書いて）です。
 仕様書ができたら、新しい会話で実装を始めるよう勧められています。
@@ -511,7 +484,7 @@ Excel や Word の仕様書がある場合は、AIに仕様書のテンプレー
 この段階なら、仕様書を書くより、バイブコーディングで試作して探るほうが早いこともあります。
 ただし、分かったことは仕様書にまとめ直してから本番のコードを作ります。試作のコードをそのまま本番にはしません。
 
-Birgitta Böckeler の記事「[Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)」（2025年10月）も、仕様を先に書く進め方は "definitely valuable in many situations"（多くの場面で確かに価値がある）としつつ、最初から細かく長い仕様を書くことには懐疑的です。
+Birgitta Böckeler の記事「[Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)」（2025年10月）も、仕様を先に書く進め方は多くの場面で確かに価値がある、としつつ、最初から細かく長い仕様を書くことには懐疑的です。
 仕様の細かさは、変更の大きさに合わせます。
 
 ## 5. 指示書の作り方
@@ -572,7 +545,7 @@ AIは一般的なプログラミングはすでにできます。
 
 :::note warn
 指示書は「お願い」であって、強制ではありません。
-VS Code のドキュメントには「Instructions guide the model. They don't guarantee compliance or replace tests, code review, or security controls.」とあります（[Use custom instructions in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）。
+VS Code のドキュメントにも、指示はモデルを導くもので、守られることを保証せず、テスト・コードレビュー・セキュリティ対策の代わりにもならない、とあります（[Use custom instructions in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-instructions)）。
 本番環境の操作や特定のファイルの変更など、**破られると困る禁止事項**は、フックや権限設定でも防いでください。
 :::
 
@@ -716,7 +689,6 @@ description: 仕様書（docs/specs/ 配下）にもとづいて、機能を設�
   THE SYSTEM SHALL 注文ステータスを「キャンセル済み」にする
 - WHEN 「発送済み」以降の注文のキャンセルを要求したとき、
   THE SYSTEM SHALL エラーコード E-ORDER-012 を返し、ステータスを変えない
-- WHEN キャンセルが成功したとき、THE SYSTEM SHALL 在庫を元に戻す
 - WHEN キャンセルが成功したとき、THE SYSTEM SHALL 利用者に通知する
   [要確認: 通知の手段はメールか、アプリ内通知か]
 
@@ -724,15 +696,7 @@ description: 仕様書（docs/specs/ 配下）にもとづいて、機能を設�
 - 返金処理（別の仕様で対応する）
 - 管理画面からのキャンセル
 
-## 制約
-- 既存の注文照会API（`GET /orders/{id}`）のレスポンス形式は変えない（ステータスの値に「キャンセル済み」が増えるだけにする）
-
-## 関連するナレッジ
-- docs/knowledge/order-status.md
-- docs/knowledge/error-codes.md
-
-## 決定事項
-- 一部の商品だけのキャンセルは認めない（2026-11-20 決定）
+<!-- 制約・関連するナレッジ・決定事項は省略 -->
 
 ## 未決事項
 - キャンセル成功時の通知の手段（メールか、アプリ内通知か）
@@ -1029,13 +993,7 @@ Claude B の動きを観察し、うまくいかなかった点を Claude A に�
 チャットで「違う、そうじゃなくて〜」と訂正しても、次の会話に引き継がれるとは限りません。会話をまたぐ記憶の有無や動作はツールによって異なるため、再発する重要な間違いは指示書などに記録します。
 
 **使うモデルを変えたときも、指示書を見直します。**
-以前のモデルが守らなかったので強く書いた指示が、新しいモデルでは効きすぎることがあります。Anthropic のガイドにも、モデルの更新にあわせて次のように書かれています。
-
-> Remove over-prompting. Tools that undertriggered in previous models are likely to trigger appropriately now.
->
-> （過剰な指示を外してください。以前のモデルでは使われにくかったツールも、今は適切に使われるはずです。）
->
-> — [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+以前のモデルが守らなかったので強く書いた指示が、新しいモデルでは効きすぎることがあります。Anthropic のガイドにも、モデルの更新にあわせて、過剰な指示を外すよう書かれています。以前のモデルでは使われにくかったツールも、今は適切に使われるはずだからです（[Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)）。
 
 Step 0 のシナリオを新しいモデルで流し直し、「やりすぎ」が出ていないか、強い言い方や細かすぎる手順を外しても結果が変わらないかを確かめます。
 
@@ -1086,7 +1044,7 @@ flowchart LR
 ゼロから書くより、間違いを指摘するほうが、ベテランにとってずっと楽です。
 具体的な間違いを目の前にすると、「当たり前」だと思っていた知見も出てきやすくなります。
 
-Skill authoring best practices にも、スキルを作るきっかけとして "Notice what information you repeatedly provide"（何度も渡している情報に気づく）とあります。作業の中から知見を拾う、という考え方は同じです。
+Skill authoring best practices にも、スキルを作るきっかけとして、何度も渡している情報に気づくこと、とあります。作業の中から知見を拾う、という考え方は同じです。
 
 ほかに、次のものも材料になります。
 
@@ -1230,7 +1188,7 @@ Claude のスキル作成のベストプラクティスにあるアンチパタ�
   - 既存のコードを改修する場合は、ファイル全体にフォーマッタをかけない。変更していない行まで差分になり、変更範囲の確認やレビューが難しくなる。フォーマッタやリンタは変更した行だけに適用し、フックで実行するコマンドも、変更した行だけを整形するものにする
 
 Claude Code のベストプラクティスでは、`Always run the formatter after editing` のように例外のないルールは、`CLAUDE.md` から外してフックにするよう勧めています。フォーマッタを `PostToolUse` フックで実行する設定例も載っています（出典：[Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)）。
-HumanLayer の記事「[Writing a good CLAUDE.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md)」にも、"Never send an LLM to do a linter's job"（リンタの仕事をLLMにさせるな）とあります。
+HumanLayer の記事「[Writing a good CLAUDE.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md)」にも、リンタの仕事をLLMにさせるな、とあります。
 
 ## 8. チェックリスト
 
