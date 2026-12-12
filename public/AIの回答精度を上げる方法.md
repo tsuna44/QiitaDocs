@@ -7,7 +7,7 @@ tags:
   - TDD
   - USDM
 private: false
-updated_at: '2026-12-12T21:52:23+09:00'
+updated_at: '2026-12-12T22:17:50+09:00'
 id: 7fc33785d46e09529307
 organization_url_name: null
 slide: false
