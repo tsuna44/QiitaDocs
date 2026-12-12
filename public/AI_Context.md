@@ -7,7 +7,7 @@ tags:
   - プロンプトキャッシュ
   - LLM
 private: false
-updated_at: '2026-12-12T21:10:42+09:00'
+updated_at: '2026-12-12T21:52:23+09:00'
 id: 0524aa71df7c9a62a2ea
 organization_url_name: null
 slide: false
