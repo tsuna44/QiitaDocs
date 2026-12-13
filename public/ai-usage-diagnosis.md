@@ -7,11 +7,13 @@ tags:
   - GitHubCopilot
   - プロンプトエンジニアリング
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-13T13:19:23+09:00'
+id: 751c1051f8aa840cd6da
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 # AIの使い方診断：はい・いいえの問診で分かる、あなたの使い方の特徴
