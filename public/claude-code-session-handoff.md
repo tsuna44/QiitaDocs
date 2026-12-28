@@ -7,11 +7,13 @@ tags:
   - コンテキスト
   - プロンプトエンジニアリング
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-28T20:58:46+09:00'
+id: 026af270ef8d7a194be0
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 # Claude Codeの作業を新しいチャットに引き継ぐ方法

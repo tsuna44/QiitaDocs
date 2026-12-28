@@ -7,11 +7,13 @@ tags:
   - AgentSkills
   - プロンプトエンジニアリング
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-28T20:58:46+09:00'
+id: 7cb830ba736ed18b36c5
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 # Claude CodeのスキルをAI自身に改善させる仕組み
